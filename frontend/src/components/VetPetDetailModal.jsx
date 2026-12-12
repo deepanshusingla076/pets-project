@@ -67,17 +67,17 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
   return (
     <>
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
         aria-labelledby="pet-detail-title"
       >
         <div
-          className="bg-white rounded-[2rem] w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden"
+          className="bg-white rounded-[1.5rem] sm:rounded-[2rem] w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] shadow-2xl flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-start justify-between gap-4 p-6 border-b border-slate-100 shrink-0">
+          <div className="flex items-start justify-between gap-3 p-4 sm:p-6 border-b border-slate-100 shrink-0">
             <div className="flex gap-4 min-w-0">
               <div className="w-14 h-14 rounded-2xl bg-primary-container/40 flex items-center justify-center shrink-0 overflow-hidden">
                 {pet?.imageUrl && pet.imageUrl !== '/image.png' ? (
@@ -108,7 +108,7 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-6">
             {loading && (
               <div className="flex justify-center py-16">
                 <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -245,8 +245,8 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
       </div>
 
       {previewReport && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onClick={() => setPreviewReport(null)}>
-          <div className="bg-white rounded-[2rem] w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-3 sm:p-4" onClick={() => setPreviewReport(null)}>
+          <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] w-full max-w-3xl max-h-[calc(100dvh-1.5rem)] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-5 border-b border-slate-100 shrink-0">
               <div>
                 <h3 className="font-bold text-slate-800">{previewReport.title}</h3>

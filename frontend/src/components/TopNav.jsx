@@ -104,9 +104,6 @@ export default function TopNav({ user }) {
   return (
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-lg flex justify-between items-center px-4 md:px-8 h-20 w-full shadow-[0_20px_50px_rgba(79,209,197,0.05)] border-b border-outline-variant/10">
       <div className="flex items-center space-x-4 flex-1">
-        <button className="md:hidden p-2 text-primary bg-primary-container/30 rounded-xl">
-          <span className="material-symbols-outlined">menu</span>
-        </button>
         <div className="relative w-full max-w-md hidden sm:block">
           <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
           <input
@@ -117,20 +114,20 @@ export default function TopNav({ user }) {
         </div>
       </div>
       
-      <div className="flex items-center space-x-3 sm:space-x-5 relative">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-3 relative">
         <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 text-slate-600 rounded-full border border-slate-100 shadow-sm text-[12px] font-medium transition-all hover:bg-slate-100">
           <span className="material-symbols-outlined text-[16px] text-primary">location_on</span>
           {geo.loading ? "Locating..." : (geo.city || (geo.hasLocation ? `${geo.latitude.toFixed(2)}, ${geo.longitude.toFixed(2)}` : "Location Off"))}
         </div>
 
         <div className="relative" ref={notificationRef}>
-          <button onClick={() => setShowNotifications(!showNotifications)} className="p-2 sm:p-2.5 text-slate-500 hover:bg-slate-100 hover:text-primary rounded-full transition-colors duration-300 relative group">
-            <span className="material-symbols-outlined group-hover:scale-110 transition-transform">notifications</span>
+          <button onClick={() => setShowNotifications(!showNotifications)} className="relative flex h-10 w-10 shrink-0 items-center justify-center p-2 text-slate-500 hover:bg-slate-100 hover:text-primary rounded-full transition-colors duration-300 group">
+            <span className="material-symbols-outlined inline-block w-6 overflow-hidden whitespace-nowrap group-hover:scale-110 transition-transform">notifications</span>
             {unreadCount > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-white animate-pulse"></span>}
           </button>
           
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 py-3 z-50 animate-in fade-in slide-in-from-top-4 duration-200">
+            <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 py-3 z-50 animate-in fade-in slide-in-from-top-4 duration-200">
               <div className="px-5 pb-3 border-b border-slate-100 flex justify-between items-center">
                 <h3 className="font-bold text-slate-800">Notifications</h3>
                 <button onClick={markAllRead} className="text-primary text-[12px] font-bold disabled:opacity-50" disabled={notifications.length === 0 || unreadCount === 0}>Mark all read</button>
@@ -159,15 +156,15 @@ export default function TopNav({ user }) {
           )}
         </div>
         
-        <Link to="/community" className="p-2 sm:p-2.5 text-slate-500 hover:bg-slate-100 hover:text-primary rounded-full transition-colors duration-300 hidden sm:block group">
-          <span className="material-symbols-outlined group-hover:scale-110 transition-transform">chat_bubble</span>
+        <Link to="/community" className="hidden h-10 w-10 shrink-0 items-center justify-center p-2 text-slate-500 hover:bg-slate-100 hover:text-primary rounded-full transition-colors duration-300 sm:flex group">
+          <span className="material-symbols-outlined inline-block w-6 overflow-hidden whitespace-nowrap group-hover:scale-110 transition-transform">chat_bubble</span>
         </Link>
         <div className="relative" ref={helpRef}>
-          <button onClick={() => setShowHelp((prev) => !prev)} className="p-2 sm:p-2.5 text-slate-500 hover:bg-slate-100 hover:text-primary rounded-full transition-colors duration-300 group">
-            <span className="material-symbols-outlined group-hover:scale-110 transition-transform">help_outline</span>
+          <button onClick={() => setShowHelp((prev) => !prev)} className="flex h-10 w-10 shrink-0 items-center justify-center p-2 text-slate-500 hover:bg-slate-100 hover:text-primary rounded-full transition-colors duration-300 group">
+            <span className="material-symbols-outlined inline-block w-6 overflow-hidden whitespace-nowrap group-hover:scale-110 transition-transform">help_outline</span>
           </button>
           {showHelp && (
-            <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 py-3 z-50">
+            <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 py-3 z-50">
               <div className="px-5 pb-3 border-b border-slate-100">
                 <h3 className="font-bold text-slate-800">Help Center</h3>
                 <p className="text-[12px] text-slate-500 mt-1">Quick shortcuts to common actions</p>
@@ -190,11 +187,11 @@ export default function TopNav({ user }) {
               <p className="text-[10px] font-bold text-slate-400 tracking-tighter uppercase">{user?.role === 'vet' ? 'Veterinarian' : user?.role === 'caretaker' ? 'Caretaker' : 'Premium Member'}</p>
             </div>
             {user ? (
-              <div className="h-10 w-10 flex items-center justify-center rounded-full bg-primary text-white font-bold text-lg ring-2 ring-transparent group-hover:ring-primary/30 transition-all shadow-sm">
+              <div className="h-10 w-10 shrink-0 flex items-center justify-center rounded-full bg-primary text-white font-bold text-lg ring-2 ring-transparent group-hover:ring-primary/30 transition-all shadow-sm">
                 {(user?.name || "?").charAt(0).toUpperCase()}
               </div>
             ) : (
-              <div className="h-10 w-10 rounded-full bg-slate-200 animate-pulse"></div>
+              <div className="h-10 w-10 shrink-0 rounded-full bg-slate-200 animate-pulse"></div>
             )}
           </div>
           

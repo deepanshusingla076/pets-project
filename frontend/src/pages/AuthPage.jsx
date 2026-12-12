@@ -82,7 +82,7 @@ export default function AuthPage() {
   const iconCls = "absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 pointer-events-none";
 
   return (
-    <div className="h-screen w-full bg-background font-body text-on-surface overflow-hidden selection:bg-primary-container selection:text-on-primary-container flex">
+    <div className="min-h-[100dvh] w-full bg-background font-body text-on-surface overflow-x-hidden md:h-screen md:overflow-hidden selection:bg-primary-container selection:text-on-primary-container flex">
       <section className="hidden md:flex md:w-[45%] relative flex-col justify-between p-8 xl:p-10 bg-gradient-to-br from-primary-container/30 via-surface-container-low to-secondary-container/20 overflow-hidden shadow-2xl z-10">
         <div className="z-10"><Link className="text-3xl font-black text-primary tracking-tight font-headline hover:opacity-80 transition" to="/">PetConnect</Link></div>
         <div className="relative flex-1 flex items-center justify-center my-6">
@@ -96,8 +96,8 @@ export default function AuthPage() {
         <div className="z-10"><p className="text-xs text-slate-600 max-w-xs font-medium leading-relaxed bg-white/50 backdrop-blur-md p-4 rounded-xl border border-white">"Every wag, every purr, every bond matters in our digital sanctuary."</p></div>
       </section>
 
-      <section className="w-full md:w-[55%] flex items-center justify-center p-6 bg-surface h-full overflow-y-auto">
-        <div className="w-full max-w-md my-auto py-6">
+      <section className="w-full md:w-[55%] flex items-center justify-center p-4 sm:p-6 bg-surface min-h-[100dvh] md:h-full md:min-h-0 overflow-y-auto">
+        <div className="w-full max-w-md my-auto py-5 sm:py-6">
           <div className="md:hidden mb-4 text-center"><Link className="text-[2rem] font-black text-primary font-headline" to="/">PetConnect</Link></div>
 
           <div className="mb-4 flex rounded-xl bg-slate-100 p-1 shadow-inner">

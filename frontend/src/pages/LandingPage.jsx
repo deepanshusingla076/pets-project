@@ -8,6 +8,7 @@ export default function LandingPage() {
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [contactStatus, setContactStatus] = useState('');
   const [notice, setNotice] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!notice) return undefined;
@@ -39,9 +40,9 @@ export default function LandingPage() {
   return (
     <div className="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen">
       <nav className="sticky top-0 w-full z-50 bg-white/70 backdrop-blur-[20px] border-b border-surface-variant shadow-[0_30px_60px_rgba(0,107,100,0.05)]">
-        <div className="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 md:px-8 h-20">
+        <div className="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 md:px-8 h-16 sm:h-20">
           <div className="flex items-center gap-2">
-            <span className="text-2xl font-black text-on-surface font-headline">PetConnect</span>
+            <span className="text-xl sm:text-2xl font-black text-on-surface font-headline">PetConnect</span>
           </div>
           <div className="hidden md:flex items-center gap-8 font-headline text-sm font-medium tracking-wide">
             <button className="text-[#4FD1C5] font-bold border-b-2 border-[#4FD1C5] pb-1 hover:text-[#4FD1C5] transition-all duration-300" onClick={() => scrollToSection('services')} type="button">Services</button>
@@ -49,14 +50,35 @@ export default function LandingPage() {
             <button className="text-on-surface-variant hover:text-[#4FD1C5] transition-all duration-300" onClick={() => scrollToSection('pricing')} type="button">Pricing</button>
             <button className="text-on-surface-variant hover:text-[#4FD1C5] transition-all duration-300" onClick={() => scrollToSection('contact')} type="button">Contact</button>
           </div>
-          <Link to="/auth" className="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm hover:opacity-90 active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20">
+          <div className="flex items-center gap-2">
+          <Link to="/auth" className="bg-primary text-on-primary px-4 sm:px-6 py-2.5 rounded-full font-headline font-bold text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20">
             Welcome
           </Link>
+          <button type="button" className="md:hidden p-2 rounded-xl text-primary hover:bg-primary-container/30" aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)}>
+            <span className="material-symbols-outlined">{mobileMenuOpen ? "close" : "menu"}</span>
+          </button>
+          </div>
         </div>
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-surface-variant bg-white/95 px-4 py-3 shadow-lg">
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              {[
+                ["Services", "services"],
+                ["Features", "features"],
+                ["Pricing", "pricing"],
+                ["Contact", "contact"],
+              ].map(([label, sectionId]) => (
+                <button key={sectionId} type="button" onClick={() => { scrollToSection(sectionId); setMobileMenuOpen(false); }} className="w-full rounded-xl px-3 py-3 text-left font-semibold text-on-surface-variant hover:bg-primary-container/20 hover:text-primary">
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
 
       <main>
-        <section className="relative pt-14 sm:pt-20 pb-24 sm:pb-32 overflow-hidden">
+        <section className="relative pt-10 sm:pt-20 pb-16 sm:pb-32 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="z-10">
               <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.1] mb-6 text-on-surface">
@@ -65,11 +87,11 @@ export default function LandingPage() {
               <p className="text-on-surface-variant text-lg md:text-xl mb-10 max-w-lg leading-relaxed">
                 The Digital Sanctuary for your pet's entire lifecycle. From smart matching to vet consultations, manage everything in one premium platform.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Link to="/book" className="bg-primary text-on-primary px-8 py-4 rounded-full font-headline font-bold text-lg hover:opacity-95 transition-all shadow-xl shadow-primary/25">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                <Link to="/book" className="bg-primary text-on-primary px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-headline font-bold text-base sm:text-lg text-center hover:opacity-95 transition-all shadow-xl shadow-primary/25">
                   Book a Service
                 </Link>
-                <button className="bg-surface-container-high text-on-surface px-8 py-4 rounded-full font-headline font-bold text-lg hover:bg-surface-container-highest transition-all" onClick={() => scrollToSection('features')} type="button">
+                <button className="bg-surface-container-high text-on-surface px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-headline font-bold text-base sm:text-lg hover:bg-surface-container-highest transition-all" onClick={() => scrollToSection('features')} type="button">
                   Explore Features
                 </button>
               </div>
@@ -78,7 +100,7 @@ export default function LandingPage() {
             <div className="relative flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[500px] aspect-square bg-gradient-to-tr from-primary-container/40 to-tertiary-container/30 rounded-[4rem] flex items-center justify-center">
                 <img alt="Happy golden retriever" className="w-4/5 h-4/5 object-cover rounded-xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500" src="/image.png"/>
-                <div className="absolute -top-6 -left-6 glass-panel bg-white/80 p-4 rounded-lg shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
+                <div className="absolute top-2 left-2 sm:-top-6 sm:-left-6 glass-panel bg-white/90 p-3 sm:p-4 rounded-lg shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
                       <span className="material-symbols-outlined text-on-secondary-container" style={{ fontVariationSettings: "'FILL' 1" }}>pets</span>
@@ -89,7 +111,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                 </div>
-                <div className="absolute -bottom-10 -right-4 glass-panel bg-white/80 p-5 rounded-lg shadow-xl">
+                <div className="absolute bottom-2 right-2 sm:-bottom-10 sm:-right-4 glass-panel bg-white/90 p-3 sm:p-5 rounded-lg shadow-xl">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
                       <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>health_and_safety</span>
@@ -135,7 +157,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="features" className="py-32">
+        <section id="features" className="py-16 md:py-32">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
             <div className="text-center mb-20">
               <h2 className="font-headline text-4xl md:text-5xl font-extrabold mb-4">Centralized Excellence</h2>
@@ -217,7 +239,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="services" className="py-32 bg-surface-container-low/50">
+        <section id="services" className="py-16 md:py-32 bg-surface-container-low/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
               <div>
@@ -269,7 +291,7 @@ export default function LandingPage() {
 
         <PricingSection contactEmail={contactForm.email} onNotice={setNotice} />
 
-        <section className="py-32 bg-white">
+        <section className="py-16 md:py-32 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
             <h2 className="font-headline text-4xl font-extrabold mb-20 text-center text-on-surface">Loved by 10,000+ Pet Parents</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
@@ -318,10 +340,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="py-24 px-4 sm:px-6 md:px-8">
-          <div className="max-w-6xl mx-auto bg-slate-900 rounded-[3rem] overflow-hidden relative">
+        <section className="py-14 sm:py-24 px-4 sm:px-6 md:px-8">
+          <div className="max-w-6xl mx-auto bg-slate-900 rounded-[2rem] sm:rounded-[3rem] overflow-hidden relative">
             <div className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none" style={{backgroundImage: "url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&q=80&w=1200')"}}></div>
-            <div className="relative z-10 px-12 py-24 text-center max-w-3xl mx-auto">
+            <div className="relative z-10 px-5 sm:px-12 py-14 sm:py-24 text-center max-w-3xl mx-auto">
               <h2 className="font-headline text-4xl md:text-6xl font-extrabold text-white mb-8">Keep Your Pet Happy &amp; Healthy</h2>
               <p className="text-white/80 text-xl mb-12">Join thousands of pet parents who trust PetConnect for every milestone, every day.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -334,7 +356,7 @@ export default function LandingPage() {
       </main>
 
       <footer id="contact" className="w-full rounded-t-[3rem] mt-20 bg-surface-container">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-12 py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 py-12 md:py-16">
           <div className="col-span-1 md:col-span-1">
             <span className="text-xl font-bold text-on-surface font-headline mb-6 block">PetConnect</span>
             <p className="text-on-surface-variant text-sm leading-relaxed mb-8">

@@ -52,10 +52,10 @@ export default function PetOwnerDashboard() {
   }, []);
   return (
     <DashboardLayout>
-      <section className="mb-12 relative overflow-hidden bg-primary-container/20 rounded-[2rem] p-8 md:p-10 flex items-center justify-between border border-primary-container/30 m-4 md:m-8">
-        <div className="z-10 max-w-lg">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-primary-dim tracking-tight mb-4 font-headline">Welcome back, {user?.name?.split(' ')[0] || "Friend"}!</h2>
-          <p className="text-on-primary-container text-lg font-medium opacity-80 leading-relaxed">
+      <section className="mb-8 md:mb-12 relative overflow-hidden bg-primary-container/20 rounded-[1.5rem] md:rounded-[2rem] p-5 sm:p-8 md:p-10 flex items-center justify-between border border-primary-container/30 m-3 sm:m-4 md:m-8">
+        <div className="z-10 max-w-lg min-w-0">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary-dim tracking-tight mb-4 font-headline">Welcome back, {user?.name?.split(' ')[0] || "Friend"}!</h2>
+          <p className="text-on-primary-container text-base sm:text-lg font-medium opacity-80 leading-relaxed">
             {bookings.length > 0 ? (
               `${bookings[0].pet?.name || 'Your pet'} has a ${bookings[0].serviceName || 'service'} upcoming. Don't forget to pack their favorite towel!`
             ) : (
@@ -81,8 +81,8 @@ export default function PetOwnerDashboard() {
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary-container blur-3xl opacity-20 -z-10 rounded-full translate-x-1/2 -translate-y-1/2"></div>
       </section>
 
-      <div className="grid grid-cols-12 gap-8 px-4 md:px-8">
-        <div className="col-span-12 lg:col-span-8 space-y-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 px-3 sm:px-4 md:px-8 min-w-0">
+        <div className="col-span-1 lg:col-span-8 space-y-10">
           
           <div>
             <div className="flex justify-between items-end mb-6">
@@ -179,7 +179,7 @@ export default function PetOwnerDashboard() {
           </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-4 space-y-8">
+        <div className="col-span-1 lg:col-span-4 space-y-8">
           
           <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
             <div className="flex justify-between items-center mb-8">

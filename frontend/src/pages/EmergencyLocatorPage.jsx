@@ -162,7 +162,7 @@ export default function EmergencyLocatorPage() {
 
   return (
     <DashboardLayout>
-      <div className="h-[calc(100vh-80px)] w-full flex flex-col bg-[#f7f8fb]">
+      <div className="h-[calc(100dvh-5rem)] w-full flex flex-col bg-[#f7f8fb]">
         <div className="px-4 md:px-6 py-5 bg-gradient-to-r from-[#5f0812] via-[#861723] to-[#b53642] text-white border-b border-[#cf8b93]">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
@@ -211,7 +211,7 @@ export default function EmergencyLocatorPage() {
         )}
 
         <div className="flex-1 grid grid-cols-1 xl:grid-cols-[420px_1fr] min-h-0">
-          <aside className="bg-[#f3f5f8] border-r border-slate-200 overflow-y-auto">
+          <aside className="order-2 xl:order-1 bg-[#f3f5f8] border-r border-slate-200 overflow-y-auto">
             <div className="p-4 border-b border-[#dde3ea] bg-white sticky top-0 z-10">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xl font-black text-[#191f28]">Nearby Clinics</h2>
@@ -318,7 +318,7 @@ export default function EmergencyLocatorPage() {
             </div>
           </aside>
 
-          <div className="relative min-h-[320px] bg-[#d8dce1]">
+          <div className="order-1 xl:order-2 relative min-h-[320px] bg-[#d8dce1]">
             <MapContainer center={mapCenter} zoom={6} className="w-full h-full z-0" scrollWheelZoom>
               <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -382,8 +382,8 @@ export default function EmergencyLocatorPage() {
             <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0)_30%,rgba(25,31,40,0.14)_100%)]" />
 
             <div className="absolute left-4 right-4 bottom-4 z-20 pointer-events-auto md:left-auto md:right-6 md:w-[420px] p-4 rounded-[22px] bg-white/95 border border-[#e8d2d6] shadow-lg">
-              <h3 className="text-2xl font-black text-[#931f2d]">Emergency Guide: Poisoning</h3>
-              <p className="text-sm text-[#4d4f58] mt-2">
+              <h3 className="text-lg sm:text-2xl font-black text-[#931f2d]">Emergency Guide: Poisoning</h3>
+              <p className="text-xs sm:text-sm text-[#4d4f58] mt-2">
                 If your pet ingested something toxic, do not induce vomiting unless instructed by a vet. Keep
                 packaging and call a clinic immediately.
               </p>

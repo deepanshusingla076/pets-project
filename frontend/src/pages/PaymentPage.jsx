@@ -106,7 +106,7 @@ export default function PaymentPage() {
   if (success) {
     return (
       <DashboardLayout>
-        <div className="min-h-screen flex items-center justify-center p-6">
+        <div className="min-h-full flex items-center justify-center p-4 sm:p-6">
           <div className="max-w-md w-full text-center">
             <div className="relative mx-auto w-28 h-28 mb-8">
               <div className="w-28 h-28 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center shadow-2xl shadow-emerald-200 animate-bounce-once">
@@ -160,7 +160,7 @@ export default function PaymentPage() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-primary/5 px-4 py-8 md:py-12">
+      <div className="min-h-full bg-gradient-to-br from-slate-50 via-white to-primary/5 px-3 sm:px-4 py-6 sm:py-8 md:py-12">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8">
             <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-slate-500 hover:text-slate-700 font-semibold mb-4 group transition-colors">
@@ -178,9 +178,9 @@ export default function PaymentPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
             <div className="lg:col-span-3 space-y-5">
-              <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+              <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-100">
                 <h2 className="font-bold text-slate-700 mb-4 text-[15px]">Payment Method</h2>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {PAYMENT_METHODS.map(m => (
                     <button
                       key={m.id}

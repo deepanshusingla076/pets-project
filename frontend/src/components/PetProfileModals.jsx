@@ -1,7 +1,7 @@
 export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white rounded-[2rem] p-5 sm:p-8 w-full max-w-lg shadow-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold font-headline text-slate-800">Add New Pet</h2>
           <button onClick={onClose} className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors">
@@ -9,8 +9,8 @@ export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
           </button>
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Pet Name *</label>
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="e.g. Buddy" value={pet.name} onChange={(event) => setPet({ ...pet, name: event.target.value })} required />
             </div>
@@ -48,11 +48,11 @@ export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
                 {["PENDING", "VACCINATED", "OVERDUE"].map((status) => <option key={status}>{status}</option>)}
               </select>
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Dietary Preferences</label>
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. Grain-free, Raw diet" value={pet.dietaryPreferences} onChange={(event) => setPet({ ...pet, dietaryPreferences: event.target.value })} />
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Photo URL (optional)</label>
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="https://..." value={pet.imageUrl || ""} onChange={(event) => setPet({ ...pet, imageUrl: event.target.value })} />
             </div>
@@ -68,8 +68,8 @@ export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
 
 export function EditPetModal({ pet, setPet, loading, onSubmit, onClose }) {
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white rounded-[2rem] p-5 sm:p-8 w-full max-w-lg shadow-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold font-headline text-slate-800">Edit {pet.name}</h2>
           <button onClick={onClose} className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors">
@@ -77,8 +77,8 @@ export function EditPetModal({ pet, setPet, loading, onSubmit, onClose }) {
           </button>
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Pet Name</label>
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={pet.name} onChange={(event) => setPet({ ...pet, name: event.target.value })} required />
             </div>
@@ -110,15 +110,15 @@ export function EditPetModal({ pet, setPet, loading, onSubmit, onClose }) {
                 {["PENDING", "VACCINATED", "OVERDUE"].map((status) => <option key={status}>{status}</option>)}
               </select>
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Dietary Preferences</label>
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={pet.dietaryPreferences || ""} onChange={(event) => setPet({ ...pet, dietaryPreferences: event.target.value })} />
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Photo URL</label>
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={pet.imageUrl || ""} onChange={(event) => setPet({ ...pet, imageUrl: event.target.value })} />
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Notes</label>
               <textarea className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20 resize-none" rows={3} value={pet.notes || ""} onChange={(event) => setPet({ ...pet, notes: event.target.value })} />
             </div>

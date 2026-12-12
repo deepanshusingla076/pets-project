@@ -336,8 +336,8 @@ export default function ReportStoragePage() {
 
       {previewReport && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setPreviewReport(null)}>
-          <div className="bg-white rounded-[2rem] w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-slate-100 shrink-0">
+          <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] w-full max-w-3xl max-h-[calc(100dvh-2rem)] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-slate-100 shrink-0">
               <div>
                 <h3 className="font-bold text-slate-800 text-[16px]">{previewReport.title}</h3>
                 <p className="text-[12px] text-slate-500 mt-0.5">
@@ -357,7 +357,7 @@ export default function ReportStoragePage() {
                 </button>
               </div>
             </div>
-            <div className="flex-1 overflow-auto p-2 min-h-[400px]">
+            <div className="flex-1 min-h-0 overflow-auto p-2">
               {isImage(previewReport) ? (
                 <img src={fileUrl(previewReport)} alt={previewReport.title} className="w-full h-auto max-h-[70vh] object-contain rounded-xl" />
               ) : isPdf(previewReport) ? (
@@ -378,7 +378,7 @@ export default function ReportStoragePage() {
 
       {showUpload && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 w-full max-w-lg shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold font-headline text-slate-800">Upload Report</h2>
               <button onClick={() => { setShowUpload(false); setSelectedFile(null); }} className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200">

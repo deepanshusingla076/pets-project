@@ -21,17 +21,17 @@ export default function DashboardLayout({ children }) {
   const isProvider = user?.role === "vet" || user?.role === "caretaker";
 
   return (
-    <div className="bg-surface text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-container font-body flex overflow-hidden">
+    <div className="bg-surface text-on-surface min-h-screen min-h-[100dvh] selection:bg-primary-container selection:text-on-primary-container font-body flex overflow-hidden">
       <Sidebar />
-      <div className="md:ml-64 flex-1 flex flex-col h-screen overflow-hidden relative w-full">
+      <div className="md:ml-64 flex-1 flex flex-col h-screen h-[100dvh] min-w-0 overflow-hidden relative w-full">
         <TopNav user={user} />
         
-        <div className="flex-1 overflow-y-auto custom-scrollbar pb-24 md:pb-0 relative">
+        <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0 relative">
            {children}
         </div>
       </div>
 
-      <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-50 flex items-center justify-around px-4 pb-safe border-t border-slate-100">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-bottom))] bg-white shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-50 flex items-center justify-around px-4 pb-[env(safe-area-inset-bottom)] border-t border-slate-100">
         <Link to={dashboardPath} className="flex flex-col items-center text-primary group">
           <span className="material-symbols-outlined text-[24px]" style={{fontVariationSettings: "'FILL' 1"}}>dashboard</span>
           <span className="text-[10px] font-bold mt-1">Home</span>

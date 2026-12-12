@@ -59,10 +59,10 @@ export default function PricingSection({ contactEmail, onNotice }) {
 
   return (
     <>
-      <section id="pricing" className="py-32">
+      <section id="pricing" className="py-16 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-          <div className="text-center mb-20">
-            <h2 className="font-headline text-4xl md:text-5xl font-extrabold mb-4">Simple, Transparent Pricing</h2>
+          <div className="text-center mb-12 md:mb-20">
+            <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">Simple, Transparent Pricing</h2>
             <p className="text-on-surface-variant max-w-xl mx-auto text-lg">Choose the care plan that fits your family's needs.</p>
             <div className="mt-7 inline-flex rounded-full bg-surface-container-low p-1.5 border border-outline-variant/20">
               <button
@@ -83,7 +83,7 @@ export default function PricingSection({ contactEmail, onNotice }) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-            <div className="bg-surface-container-low p-10 rounded-xl">
+            <div className="bg-surface-container-low p-6 sm:p-10 rounded-xl">
               <h6 className="font-headline text-xl font-bold mb-2">Basic</h6>
               <div className="flex items-baseline gap-1 mb-6">
                 <span className="text-4xl font-extrabold">$0</span>
@@ -97,7 +97,7 @@ export default function PricingSection({ contactEmail, onNotice }) {
               <Link className="block w-full py-3 rounded-full border-2 border-outline font-bold hover:bg-surface-container-high transition-all text-on-surface text-center" to="/auth">Get Started</Link>
             </div>
 
-            <div className="relative bg-gradient-to-br from-primary to-primary-dim p-12 rounded-xl shadow-2xl shadow-primary/30 transform scale-105 z-10 text-on-primary">
+            <div className="relative bg-gradient-to-br from-primary to-primary-dim p-7 sm:p-12 rounded-xl shadow-2xl shadow-primary/30 transform md:scale-105 z-10 text-on-primary">
               <div className="absolute -top-4 right-10 bg-secondary px-4 py-1 rounded-full text-on-secondary font-bold text-xs uppercase tracking-widest">Most Popular</div>
               <h6 className="font-headline text-2xl font-bold mb-2">Pro Care</h6>
               <div className="flex items-baseline gap-1 mb-8">
@@ -113,7 +113,7 @@ export default function PricingSection({ contactEmail, onNotice }) {
               <button className="w-full py-4 rounded-full bg-white text-primary font-headline font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-lg" onClick={() => openCheckout("PRO")} type="button">Choose Pro Care</button>
             </div>
 
-            <div className="bg-surface-container-low p-10 rounded-xl">
+            <div className="bg-surface-container-low p-6 sm:p-10 rounded-xl">
               <h6 className="font-headline text-xl font-bold mb-2">Premium Wellness</h6>
               <div className="flex items-baseline gap-1 mb-6">
                 <span className="text-4xl font-extrabold">${billingCycle === "monthly" ? "59" : "590"}</span>
@@ -133,7 +133,7 @@ export default function PricingSection({ contactEmail, onNotice }) {
 
       {showCheckout && selectedPlan && (
         <div className="fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+          <div className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-slate-100">
             <div className="px-6 py-5 border-b border-slate-100 flex items-start justify-between">
               <div>
                 <p className="text-xs uppercase tracking-widest font-bold text-primary">Secure Checkout</p>

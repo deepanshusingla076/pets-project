@@ -60,16 +60,16 @@ export default function CaretakerPetDetailModal({ appointment, onClose, onAccept
 
   return (
     <div
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="bg-white rounded-[2rem] w-full max-w-lg max-h-[90vh] shadow-2xl flex flex-col overflow-hidden"
+        className="bg-white rounded-[1.5rem] sm:rounded-[2rem] w-full max-w-lg max-h-[calc(100dvh-1.5rem)] shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 p-6 border-b border-slate-100 shrink-0">
+        <div className="flex items-start justify-between gap-3 p-4 sm:p-6 border-b border-slate-100 shrink-0">
           <div className="flex gap-4 min-w-0">
             <div className="w-14 h-14 rounded-2xl bg-primary-container/40 flex items-center justify-center shrink-0 overflow-hidden">
               {pet?.imageUrl && pet.imageUrl !== '/image.png' ? (
@@ -100,7 +100,7 @@ export default function CaretakerPetDetailModal({ appointment, onClose, onAccept
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5">
           {loading && (
             <div className="flex justify-center py-12">
               <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -113,7 +113,7 @@ export default function CaretakerPetDetailModal({ appointment, onClose, onAccept
 
           {!loading && !error && pet && (
             <>
-              <section className="bg-slate-50 rounded-2xl p-5 border border-slate-100">
+              <section className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-100">
                 <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">About the Pet</h3>
                 <div className="grid grid-cols-2 gap-4">
                   {[

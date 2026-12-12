@@ -38,8 +38,8 @@ export default function ChatbotWidget({ messages, setMessages, onClose }) {
   };
 
   return (
-    <div className="flex flex-col h-[550px] max-h-[85vh] w-[calc(100vw-2rem)] sm:w-[400px] bg-surface-container-lowest rounded-3xl shadow-[0_30px_100px_rgba(0,107,100,0.15)] border border-outline-variant/10 overflow-hidden animate-in fade-in zoom-in-95 duration-400 ease-out z-50">
-      <div className="bg-gradient-to-br from-primary to-primary-dim p-6 text-on-primary flex justify-between items-center shrink-0 shadow-md relative overflow-hidden">
+    <div className="flex flex-col h-[min(550px,calc(100dvh-10rem))] min-h-0 w-full bg-surface-container-lowest rounded-3xl shadow-[0_30px_100px_rgba(0,107,100,0.15)] border border-outline-variant/10 overflow-hidden animate-in fade-in zoom-in-95 duration-400 ease-out">
+      <div className="bg-gradient-to-br from-primary to-primary-dim p-4 sm:p-6 text-on-primary flex justify-between items-center shrink-0 shadow-md relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
         <div className="flex items-center gap-4 relative z-10">
           <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-inner group-hover:scale-105 transition-transform">
@@ -61,7 +61,7 @@ export default function ChatbotWidget({ messages, setMessages, onClose }) {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-surface relative custom-scrollbar scroll-smooth">
+      <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5 bg-surface relative custom-scrollbar scroll-smooth">
         {messages.length === 0 && (
           <div className="text-center py-10 px-4">
              <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-primary/10">
@@ -96,7 +96,7 @@ export default function ChatbotWidget({ messages, setMessages, onClose }) {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="p-5 bg-surface-container-lowest border-t border-outline-variant/10 shrink-0">
+      <div className="p-4 sm:p-5 bg-surface-container-lowest border-t border-outline-variant/10 shrink-0">
         <form onSubmit={handleSend} className="relative flex items-center">
           <input 
             value={input}

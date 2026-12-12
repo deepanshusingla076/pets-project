@@ -28,9 +28,9 @@ export default function ChatbotLauncher() {
   }, [open]);
 
   return (
-    <div ref={wrapperRef} className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+    <div ref={wrapperRef} className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-[60] flex flex-col items-end gap-4 sm:bottom-6 sm:right-6">
       {open && (
-        <div className="w-[min(92vw,380px)]">
+        <div className="w-[min(92vw,24rem)]">
           <ChatbotWidget 
             onClose={() => setOpen(false)} 
             messages={messages} 

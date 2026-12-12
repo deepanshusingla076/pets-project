@@ -86,25 +86,25 @@ export default function SmartMatchingPage() {
 
   return (
     <DashboardLayout>
-      <div className="relative bg-slate-900 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-8 rounded-[3rem] shadow-2xl">
+      <div className="relative bg-slate-900 overflow-hidden mx-3 sm:mx-4 md:mx-8 mt-3 sm:mt-4 md:mt-8 rounded-[2rem] sm:rounded-[3rem] shadow-2xl">
         <div className="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none"
           style={{ backgroundImage: "url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=1200')" }} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
-        <div className="relative z-10 px-8 py-14 md:py-20 max-w-4xl mx-auto text-center">
+        <div className="relative z-10 px-4 sm:px-8 py-10 sm:py-14 md:py-20 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 text-white/80 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-full border border-white/10 mb-5">
             <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
             Smart Location-Aware Matching
           </div>
-          <h1 className="font-headline text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-lg">
+          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-lg">
             Find the Perfect Care
           </h1>
           <p className="text-white/75 text-lg mb-8 max-w-2xl mx-auto font-medium">
             Connect with top-rated professionals near you, sorted by distance and rating.
           </p>
-          <div className="inline-flex bg-white/10 backdrop-blur-md p-1.5 rounded-full border border-white/20 shadow-xl">
+          <div className="flex w-full max-w-[26rem] mx-auto sm:inline-flex sm:w-auto bg-white/10 backdrop-blur-md p-1.5 rounded-full border border-white/20 shadow-xl">
             {[{ val: 'vet', label: '🩺 Veterinarians' }, { val: 'caretaker', label: '🐾 Caretakers' }].map(({ val, label }) => (
               <button key={val} onClick={() => setSelectedRole(val)}
-                className={`px-8 py-3 rounded-full text-sm font-bold transition-all ${selectedRole === val ? 'bg-white text-slate-900 shadow-lg' : 'text-white hover:bg-white/10'}`}>
+                className={`flex-1 sm:flex-none px-3 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold transition-all ${selectedRole === val ? 'bg-white text-slate-900 shadow-lg' : 'text-white hover:bg-white/10'}`}>
                 {label}
               </button>
             ))}

@@ -236,7 +236,7 @@ export default function CommunityChatPage() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-[calc(100vh-80px)] bg-[#edf1f4] p-4 md:p-6">
+      <div className="min-h-full bg-[#edf1f4] p-3 sm:p-4 md:p-6">
         <div className="mx-auto max-w-7xl space-y-5">
           {feedback.text && (
             <div className={`rounded-2xl border px-4 py-3 text-sm font-semibold ${feedback.type === "error" ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
@@ -246,7 +246,7 @@ export default function CommunityChatPage() {
           )}
 
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.6fr_1fr]">
-            <section className="rounded-[30px] bg-white shadow-sm overflow-hidden min-h-[520px] flex flex-col">
+            <section className="min-w-0 rounded-[24px] md:rounded-[30px] bg-white shadow-sm overflow-hidden min-h-[min(70dvh,520px)] xl:min-h-[520px] flex flex-col">
               {!activeGroup ? (
                 <>
                   <header className="px-5 py-4 border-b border-slate-100 bg-[#0f7c75] text-white">
@@ -299,7 +299,7 @@ export default function CommunityChatPage() {
                       <p className="text-xs text-white/80 truncate">{activeGroup.members?.length || 0} members</p>
                     </div>
                   </header>
-                  <div className="flex-1 overflow-y-auto bg-[#e8ecef] p-4 space-y-3 min-h-[360px]">
+                  <div className="flex-1 overflow-y-auto bg-[#e8ecef] p-3 sm:p-4 space-y-3 min-h-[min(52dvh,360px)] xl:min-h-[360px]">
                     {chatLoading ? (
                       <p className="text-center text-slate-500 text-sm">Loading messages...</p>
                     ) : messages.length === 0 ? (
@@ -309,9 +309,9 @@ export default function CommunityChatPage() {
                         const isMine = msg.author?._id === user?._id || msg.author === user?._id;
                         return (
                           <div key={msg._id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
-                            <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm ${isMine ? "bg-[#dcf8c6] rounded-tr-sm" : "bg-white rounded-tl-sm"}`}>
+                            <div className={`max-w-[85%] sm:max-w-[80%] min-w-0 rounded-2xl px-3 sm:px-4 py-2.5 shadow-sm ${isMine ? "bg-[#dcf8c6] rounded-tr-sm" : "bg-white rounded-tl-sm"}`}>
                               {!isMine && <p className="text-[11px] font-bold text-[#0f7c75] mb-0.5">{msg.author?.name || "Member"}</p>}
-                              <p className="text-sm text-slate-800">{msg.content}</p>
+                              <p className="text-sm text-slate-800 break-words [overflow-wrap:anywhere]">{msg.content}</p>
                               <p className="text-[10px] text-slate-400 text-right mt-1">{formatMsgTime(msg.createdAt)}</p>
                             </div>
                           </div>
@@ -367,7 +367,7 @@ export default function CommunityChatPage() {
                 <h3 className="text-lg font-black text-slate-800">Host an Event</h3>
                 <input className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" placeholder="Event name" value={eventDraft.title} onChange={(e) => setEventDraft((p) => ({ ...p, title: e.target.value }))} required />
                 <textarea rows={2} className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm resize-none" placeholder="Description" value={eventDraft.description} onChange={(e) => setEventDraft((p) => ({ ...p, description: e.target.value }))} required />
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input type="date" className="rounded-xl border border-slate-200 px-3 py-2 text-sm" value={eventDraft.date} onChange={(e) => setEventDraft((p) => ({ ...p, date: e.target.value }))} required />
                   <input className="rounded-xl border border-slate-200 px-3 py-2 text-sm" placeholder="Time" value={eventDraft.time} onChange={(e) => setEventDraft((p) => ({ ...p, time: e.target.value }))} />
                 </div>
@@ -383,8 +383,8 @@ export default function CommunityChatPage() {
 
       {selectedEvent && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={closeEventModal}>
-          <div className="bg-white rounded-[2rem] w-full max-w-lg max-h-[90vh] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-start justify-between p-6 border-b border-slate-100 shrink-0">
+          <div className="bg-white rounded-[1.5rem] sm:rounded-[2rem] w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3 p-4 sm:p-6 border-b border-slate-100 shrink-0">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-primary">{eventDetail?.category || selectedEvent.category}</span>
                 <h2 className="text-xl font-extrabold text-slate-800 mt-1">{eventDetail?.title || selectedEvent.title}</h2>
@@ -394,7 +394,7 @@ export default function CommunityChatPage() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4">
               {eventDetailLoading ? (
                 <div className="flex justify-center py-10"><div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>
               ) : eventDetail && (
