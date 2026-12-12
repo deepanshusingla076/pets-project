@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getMyBookings, updateBookingStatus } from '../lib/api';
 import DashboardLayout from '../components/DashboardLayout';
@@ -14,20 +14,20 @@ export default function VetDashboard() {
   const today = new Date();
   const greeting = today.getHours() < 12 ? "Good morning" : today.getHours() < 18 ? "Good afternoon" : "Good evening";
 
-  useEffect(() => {
-    const stored = localStorage.getItem("petconnect_user");
-    if (!stored) { navigate('/auth'); return; }
-    setUser(JSON.parse(stored));
-    loadBookings();
-  }, [navigate]);
-
-  const loadBookings = () => {
+  const loadBookings = useCallback(() => {
     setLoading(true);
     getMyBookings()
       .then(data => setAppointments(data || []))
       .catch(console.error)
       .finally(() => setLoading(false));
-  };
+  }, []);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("petconnect_user");
+    if (!stored) { navigate('/auth'); return; }
+    setUser(JSON.parse(stored));
+    loadBookings();
+  }, [loadBookings, navigate]);
 
   const todayApts = appointments.filter(a => new Date(a.date).toDateString() === today.toDateString());
 
@@ -95,7 +95,6 @@ export default function VetDashboard() {
   return (
     <DashboardLayout>
       <main className="p-4 md:p-8 max-w-7xl mx-auto space-y-8">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold text-slate-800 font-headline">{greeting}, Dr. {user?.name?.split(' ')[0] || '...'} 👋</h1>
@@ -114,7 +113,6 @@ export default function VetDashboard() {
           </div>
         </div>
 
-        {/* Intake: Profile Banner */}
         {user?.bio && (
           <div className="bg-primary-container/20 border border-primary/10 p-5 md:p-6 rounded-[1.5rem] flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-md shrink-0">
@@ -132,7 +130,6 @@ export default function VetDashboard() {
         )}
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8">
-          {/* Today's Bookings */}
           <section className="space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-extrabold text-slate-800 font-headline">Today's Bookings</h2>
@@ -157,7 +154,6 @@ export default function VetDashboard() {
             )}
           </section>
 
-          {/* All Bookings */}
           <section className="space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-extrabold text-slate-800 font-headline">All Bookings</h2>
@@ -206,7 +202,6 @@ export default function VetDashboard() {
               </div>
             )}
 
-            {/* Quick Actions */}
             <div className="grid grid-cols-2 gap-4 pt-2">
               <Link to="/settings" className="flex flex-col items-start p-5 bg-primary-container/20 rounded-2xl border border-primary/10 hover:bg-primary-container/30 transition-all group">
                 <span className="material-symbols-outlined text-primary text-[28px] mb-2 group-hover:scale-110 transition-transform">manage_accounts</span>

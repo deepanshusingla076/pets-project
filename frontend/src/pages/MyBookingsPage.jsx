@@ -69,13 +69,11 @@ export default function MyBookingsPage() {
                   key={bk._id} 
                   className="grid grid-cols-1 md:grid-cols-12 gap-4 px-6 md:px-8 py-6 items-center hover:bg-slate-50 transition-colors"
                 >
-                  {/* Mobile Header */}
                   <div className="md:hidden flex justify-between items-center mb-2">
                      <span className="text-xs font-black uppercase tracking-widest text-slate-400">Date & Time</span>
                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${getStatusChipClasses(bk.status)}`}>{bk.status}</span>
                   </div>
                   
-                  {/* Date & Time */}
                   <div className="col-span-12 md:col-span-3 flex items-center gap-4">
                     <div className="w-14 h-14 bg-primary-container/20 border border-primary/10 rounded-xl flex flex-col items-center justify-center text-primary font-bold shrink-0">
                       <span className="text-[11px] leading-none uppercase">{new Date(bk.date).toLocaleString('default', { month: 'short' })}</span>
@@ -87,14 +85,12 @@ export default function MyBookingsPage() {
                     </div>
                   </div>
                   
-                  {/* Service */}
                   <div className="col-span-12 md:col-span-3">
                     <p className="text-xs font-black uppercase tracking-widest text-slate-400 md:hidden mb-1">Service</p>
                     <p className="font-bold text-slate-800 text-[15px]">{bk.serviceName}</p>
                     <p className="text-xs text-slate-500">{bk.durationMinutes ? `${bk.durationMinutes} minutes` : 'Service'} • ₹{bk.price}</p>
                   </div>
                   
-                  {/* Provider */}
                   <div className="col-span-12 md:col-span-3 flex items-center gap-3">
                      <p className="text-xs font-black uppercase tracking-widest text-slate-400 md:hidden block w-full">Provider</p>
                      {bk.provider?.profileImage ? (
@@ -110,7 +106,6 @@ export default function MyBookingsPage() {
                     </div>
                   </div>
                   
-                  {/* Pet */}
                   <div className="col-span-12 md:col-span-2 flex items-center gap-3">
                      <p className="text-xs font-black uppercase tracking-widest text-slate-400 md:hidden block w-full">Pet</p>
                      <div className="w-8 h-8 rounded-full bg-primary-container/30 flex items-center justify-center text-primary shrink-0">
@@ -119,7 +114,6 @@ export default function MyBookingsPage() {
                     <p className="font-bold text-slate-800 text-sm truncate">{bk.pet?.name || "Your Pet"}</p>
                   </div>
 
-                  {/* Status (Desktop) */}
                   <div className="col-span-12 md:col-span-1 text-right hidden md:block">
                     <span className={`px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider ${getStatusChipClasses(bk.status)}`}>
                       {bk.status}

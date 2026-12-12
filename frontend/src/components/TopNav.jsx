@@ -69,6 +69,7 @@ export default function TopNav({ user }) {
         const readIds = new Set(stored ? JSON.parse(stored) : []);
         setUnreadCount(items.filter((item) => !readIds.has(item.id)).length);
       } catch (error) {
+        console.error("Failed to load notifications:", error);
         setNotifications([]);
         setUnreadCount(0);
       } finally {

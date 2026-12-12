@@ -49,7 +49,6 @@ export function getApiErrorMessage(error) {
   );
 }
 
-// --- AUTH ---
 export const registerUser = async (...args) => {
   // Supports both:
   // registerUser({ name, email, password, role, ...extra })
@@ -96,7 +95,6 @@ export const updateMe = async (data) => {
   return response.data;
 };
 
-// --- COMMUNITY (NEW FORUM ARCHITECTURE) ---
 export const getForumThreads = async (params) => {
   const response = await api.get('/community/threads', { params });
   return response.data;
@@ -142,7 +140,6 @@ export const sendGroupMessage = async (groupId, content) => {
   return response.data;
 };
 
-// --- EVENTS ---
 export const getEvents = async () => {
   const response = await api.get('/events');
   return response.data;
@@ -199,7 +196,6 @@ export const downloadEventRegistrationsExport = async (eventId, format = 'csv') 
   }
 };
 
-// --- EMERGENCIES ---
 export const getEmergencyLocations = async (lat, lng, maxDistance = 50) => {
   const response = await api.get('/emergency/hospitals', {
     params: { lat, lng, radius: maxDistance },
@@ -227,7 +223,6 @@ export const searchGeminiEmergencyCare = async (lat, lng, radius = 20) => {
   return response.data;
 };
 
-// --- PETS ---
 export const getUserPets = async () => {
   const response = await api.get('/pets');
   return response.data;
@@ -255,7 +250,6 @@ export const deletePet = async (id) => {
   return response.data;
 };
 
-// --- RECORDS ---
 export const uploadPetRecord = async (petId, formData) => {
   const response = await api.post(`/pets/${petId}/records`, formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
@@ -263,7 +257,6 @@ export const uploadPetRecord = async (petId, formData) => {
   return response.data;
 };
 
-// --- REPORTS ---
 export const getReports = async (petId, params = {}) => {
   const response = await api.get(`/reports/${petId}`, { params });
   return response.data;
@@ -281,19 +274,16 @@ export const deleteReport = async (reportId) => {
   return response.data;
 };
 
-// --- CONTACT ---
 export const sendContactMessage = async (data) => {
   const response = await api.post('/contact', data);
   return response.data;
 };
 
-// --- CHATBOT ---
 export const sendChatbotMessage = async (message) => {
   const response = await api.post('/chatbot', { message });
   return response.data;
 };
 
-// --- BOOKINGS ---
 export const getMyBookings = async () => {
   const response = await api.get('/bookings');
   return response.data;
@@ -319,7 +309,6 @@ export const acceptBooking = async (bookingId) => {
   return response.data;
 };
 
-// --- PROVIDERS ---
 export const getProviders = async (roleOrParams, maybeLocation = {}) => {
   // Supports both usages:
   // getProviders('vet') and getProviders('vet', { lat, lng, maxDistance })

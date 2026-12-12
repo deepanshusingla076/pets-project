@@ -122,7 +122,6 @@ export default function ReportStoragePage() {
     <DashboardLayout>
       <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
 
-        {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800 font-headline">
@@ -140,7 +139,6 @@ export default function ReportStoragePage() {
           </button>
         </div>
 
-        {/* Pet Tabs */}
         {pets.length > 0 && (
           <div className="flex gap-3 overflow-x-auto pb-1">
             {pets.map((pet) => (
@@ -162,7 +160,6 @@ export default function ReportStoragePage() {
           </div>
         )}
 
-        {/* Type Summary Bar */}
         {reports.length > 0 && (
           <div className="bg-white rounded-2xl border border-slate-100 p-4 flex flex-wrap gap-3">
             <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest self-center mr-2">Summary:</span>
@@ -183,7 +180,6 @@ export default function ReportStoragePage() {
           </div>
         )}
 
-        {/* Search + Filter Bar */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <span className="absolute inset-y-0 left-3 flex items-center text-slate-400">
@@ -225,7 +221,6 @@ export default function ReportStoragePage() {
           </div>
         </div>
 
-        {/* Reports Grid */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => <div key={i} className="h-52 bg-white rounded-2xl animate-pulse border border-slate-100" />)}
@@ -261,7 +256,6 @@ export default function ReportStoragePage() {
               const typeInfo = getTypeInfo(report.type);
               return (
                 <div key={report._id} className="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-lg transition-all duration-300 group flex flex-col">
-                  {/* Preview thumbnail */}
                   <div
                     className="h-40 bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center relative overflow-hidden cursor-pointer"
                     onClick={() => setPreviewReport(report)}
@@ -283,11 +277,9 @@ export default function ReportStoragePage() {
                         </span>
                       </div>
                     )}
-                    {/* Type badge */}
                     <div className={`absolute top-3 left-3 ${typeInfo.color} px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1`}>
                       <span className="material-symbols-outlined text-[12px]">{typeInfo.icon}</span> {typeInfo.label}
                     </div>
-                    {/* Preview overlay */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all flex items-center justify-center">
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 rounded-full p-2 shadow-lg">
                         <span className="material-symbols-outlined text-slate-700 text-[20px]">visibility</span>
@@ -295,7 +287,6 @@ export default function ReportStoragePage() {
                     </div>
                   </div>
 
-                  {/* Info */}
                   <div className="p-5 flex-1 flex flex-col">
                     <h4 className="font-bold text-slate-800 mb-1 truncate text-[15px]">{report.title}</h4>
                     {report.description && (
@@ -343,7 +334,6 @@ export default function ReportStoragePage() {
         )}
       </div>
 
-      {/* Preview Modal */}
       {previewReport && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setPreviewReport(null)}>
           <div className="bg-white rounded-[2rem] w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
@@ -386,7 +376,6 @@ export default function ReportStoragePage() {
         </div>
       )}
 
-      {/* Upload Modal */}
       {showUpload && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
@@ -397,7 +386,6 @@ export default function ReportStoragePage() {
               </button>
             </div>
             <form onSubmit={handleUpload} className="space-y-4">
-              {/* Drop Zone */}
               <div
                 onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
                 onDragLeave={() => setDragActive(false)}

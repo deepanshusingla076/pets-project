@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getMyPets, addPet, updatePet, deletePet, getMyBookings } from '../lib/api';
+import { getMyPets, addPet, updatePet, deletePet } from '../lib/api';
 import DashboardLayout from '../components/DashboardLayout';
+import { AddPetModal, EditPetModal } from '../components/PetProfileModals';
 
 const SPECIES_IMAGE_MAP = {
   dog: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600",
@@ -22,15 +23,12 @@ export default function PetProfilePage() {
   const [pets, setPets] = useState([]);
   const [activePet, setActivePet] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
 
-  // Add Pet Modal State
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [addLoading, setAddLoading] = useState(false);
   const [newPet, setNewPet] = useState({ name: "", species: "Dog", breed: "", age: "", weight: "", height: "", dietaryPreferences: "", vaccinationStatus: "PENDING" });
 
-  // Edit Pet Modal State
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editLoading, setEditLoading] = useState(false);
   const [editPet, setEditPet] = useState(null);
@@ -40,8 +38,6 @@ export default function PetProfilePage() {
   useEffect(() => {
     const stored = localStorage.getItem("petconnect_user");
     if (!stored) { navigate('/auth'); return; }
-    setUser(JSON.parse(stored));
-
     async function loadPets() {
       try {
         const data = await getMyPets();
@@ -124,7 +120,7 @@ export default function PetProfilePage() {
       setPets(pets.map(p => p._id === updated._id ? updated : p));
       setActivePet(updated);
       setIsEditModalOpen(false);
-    } catch (err) {
+    } catch {
       alert("Failed to update pet.");
     } finally {
       setEditLoading(false);
@@ -138,7 +134,7 @@ export default function PetProfilePage() {
       const remaining = pets.filter(p => p._id !== petId);
       setPets(remaining);
       setActivePet(remaining.length > 0 ? remaining[0] : null);
-    } catch (err) {
+    } catch {
       alert("Failed to delete pet.");
     }
   };
@@ -164,7 +160,6 @@ export default function PetProfilePage() {
     <DashboardLayout>
       <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6 md:space-y-8">
 
-        {/* Pet Tabs */}
         {pets.length > 0 && (
           <div className="flex gap-3 overflow-x-auto pb-2">
             {pets.map(pet => (
@@ -187,7 +182,6 @@ export default function PetProfilePage() {
           </div>
         )}
 
-        {/* Hero Section */}
         {!activePet ? (
           <div className="text-center py-20 bg-white rounded-[2rem] border border-outline-variant/10 shadow-sm">
             <span className="material-symbols-outlined text-[64px] text-slate-200 mb-4 block">pets</span>
@@ -199,7 +193,6 @@ export default function PetProfilePage() {
           <section className="relative bg-white rounded-[2rem] p-6 md:p-10 overflow-hidden shadow-sm border border-outline-variant/5">
             <div className="absolute top-0 right-0 w-[60%] md:w-1/3 h-full bg-primary-container/40 rounded-l-[5rem] pointer-events-none"></div>
             <div className="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
-              {/* Pet Avatar */}
               <div className="relative shrink-0">
                 <div className="w-40 h-40 md:w-48 md:h-48 rounded-[2rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-8 border-white shadow-xl">
                   <img className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
@@ -209,7 +202,6 @@ export default function PetProfilePage() {
                   />
                 </div>
               </div>
-              {/* Info */}
               <div className="flex-1 text-center lg:text-left">
                 <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-3 justify-center lg:justify-start">
                   <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-800 font-headline">{activePet.name}</h2>
@@ -237,7 +229,6 @@ export default function PetProfilePage() {
                   </div>
                 </div>
               </div>
-              {/* Actions */}
               <div className="flex flex-col gap-3 w-full sm:w-auto">
                 <button onClick={openEdit} className="w-full sm:w-auto px-8 py-3.5 bg-primary text-white rounded-xl font-bold shadow-md hover:bg-primary-dim hover:shadow-lg focus:scale-95 transition-all text-[14px]">
                   Edit Profile
@@ -250,7 +241,6 @@ export default function PetProfilePage() {
           </section>
         )}
 
-        {/* Tab Navigation */}
         {activePet && (
           <>
             <nav className="flex gap-6 md:gap-8 border-b border-slate-200 overflow-x-auto">
@@ -270,7 +260,6 @@ export default function PetProfilePage() {
               ))}
             </nav>
 
-            {/* Tab Content */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 md:gap-8">
               {activeTab === 'overview' && (
                 <>
@@ -426,136 +415,23 @@ export default function PetProfilePage() {
         )}
       </div>
 
-      {/* Add Pet Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold font-headline text-slate-800">Add New Pet</h2>
-              <button onClick={() => setIsAddModalOpen(false)} className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors">
-                <span className="material-symbols-outlined text-slate-600">close</span>
-              </button>
-            </div>
-            <form onSubmit={handleAddPetSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Pet Name *</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="e.g. Buddy" value={newPet.name} onChange={e => setNewPet({...newPet, name: e.target.value})} required />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Species *</label>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={newPet.species} onChange={e => setNewPet({...newPet, species: e.target.value})}>
-                    {["Dog", "Cat", "Bird", "Rabbit", "Hamster", "Fish", "Reptile", "Other"].map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Breed</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. Golden Retriever" value={newPet.breed} onChange={e => setNewPet({...newPet, breed: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Age (years)</label>
-                  <input type="number" min="0" className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. 3" value={newPet.age} onChange={e => setNewPet({...newPet, age: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Weight (kg)</label>
-                  <input type="number" min="0" step="0.1" className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. 25.5" value={newPet.weight} onChange={e => setNewPet({...newPet, weight: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Height (cm)</label>
-                  <input type="number" min="0" step="0.1" className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. 60" value={newPet.height} onChange={e => setNewPet({...newPet, height: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Health Status</label>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={newPet.healthStatus} onChange={e => setNewPet({...newPet, healthStatus: e.target.value})}>
-                    {["HEALTHY", "NEEDS CHECKUP", "SICK", "RESTING"].map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Vaccination</label>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={newPet.vaccinationStatus} onChange={e => setNewPet({...newPet, vaccinationStatus: e.target.value})}>
-                    {["PENDING", "VACCINATED", "OVERDUE"].map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Dietary Preferences</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. Grain-free, Raw diet" value={newPet.dietaryPreferences} onChange={e => setNewPet({...newPet, dietaryPreferences: e.target.value})} />
-                </div>
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Photo URL (optional)</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="https://..." value={newPet.imageUrl || ''} onChange={e => setNewPet({...newPet, imageUrl: e.target.value})} />
-                </div>
-              </div>
-              <button type="submit" disabled={addLoading} className="w-full py-4 bg-primary text-white rounded-xl font-bold text-[15px] hover:bg-primary-dim transition-all shadow-md hover:shadow-lg disabled:opacity-50">
-                {addLoading ? "Adding..." : "Add Pet"}
-              </button>
-            </form>
-          </div>
-        </div>
+        <AddPetModal
+          pet={newPet}
+          setPet={setNewPet}
+          loading={addLoading}
+          onSubmit={handleAddPetSubmit}
+          onClose={() => setIsAddModalOpen(false)}
+        />
       )}
-
-      {/* Edit Pet Modal */}
       {isEditModalOpen && editPet && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold font-headline text-slate-800">Edit {editPet.name}</h2>
-              <button onClick={() => setIsEditModalOpen(false)} className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors">
-                <span className="material-symbols-outlined text-slate-600">close</span>
-              </button>
-            </div>
-            <form onSubmit={handleEditSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Pet Name</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.name} onChange={e => setEditPet({...editPet, name: e.target.value})} required />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Breed</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.breed || ''} onChange={e => setEditPet({...editPet, breed: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Age (years)</label>
-                  <input type="number" min="0" className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.age || ''} onChange={e => setEditPet({...editPet, age: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Weight (kg)</label>
-                  <input type="number" min="0" step="0.1" className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.weight || ''} onChange={e => setEditPet({...editPet, weight: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Height (cm)</label>
-                  <input type="number" min="0" step="0.1" className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.height || ''} onChange={e => setEditPet({...editPet, height: e.target.value})} />
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Health Status</label>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.healthStatus || 'HEALTHY'} onChange={e => setEditPet({...editPet, healthStatus: e.target.value})}>
-                    {["HEALTHY", "NEEDS CHECKUP", "SICK", "RESTING"].map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Vaccination</label>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.vaccinationStatus || 'PENDING'} onChange={e => setEditPet({...editPet, vaccinationStatus: e.target.value})}>
-                    {["PENDING", "VACCINATED", "OVERDUE"].map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Dietary Preferences</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.dietaryPreferences || ''} onChange={e => setEditPet({...editPet, dietaryPreferences: e.target.value})} />
-                </div>
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Photo URL</label>
-                  <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={editPet.imageUrl || ''} onChange={e => setEditPet({...editPet, imageUrl: e.target.value})} />
-                </div>
-                <div className="col-span-2">
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Notes</label>
-                  <textarea className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20 resize-none" rows={3} value={editPet.notes || ''} onChange={e => setEditPet({...editPet, notes: e.target.value})} />
-                </div>
-              </div>
-              <button type="submit" disabled={editLoading} className="w-full py-4 bg-primary text-white rounded-xl font-bold text-[15px] hover:bg-primary-dim transition-all shadow-md hover:shadow-lg disabled:opacity-50">
-                {editLoading ? "Saving..." : "Save Changes"}
-              </button>
-            </form>
-          </div>
-        </div>
+        <EditPetModal
+          pet={editPet}
+          setPet={setEditPet}
+          loading={editLoading}
+          onSubmit={handleEditSubmit}
+          onClose={() => setIsEditModalOpen(false)}
+        />
       )}
     </DashboardLayout>
   );

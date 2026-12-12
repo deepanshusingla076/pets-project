@@ -246,7 +246,6 @@ export default function CommunityChatPage() {
           )}
 
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.6fr_1fr]">
-            {/* Discussions — WhatsApp-style groups */}
             <section className="rounded-[30px] bg-white shadow-sm overflow-hidden min-h-[520px] flex flex-col">
               {!activeGroup ? (
                 <>
@@ -336,7 +335,6 @@ export default function CommunityChatPage() {
               )}
             </section>
 
-            {/* Local Events */}
             <aside className="space-y-4">
               <article className="rounded-[30px] bg-white p-5 shadow-sm">
                 <h3 className="text-xl font-black text-slate-800 font-headline mb-1">Local Events</h3>
@@ -383,7 +381,6 @@ export default function CommunityChatPage() {
         </div>
       </div>
 
-      {/* Event detail modal */}
       {selectedEvent && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={closeEventModal}>
           <div className="bg-white rounded-[2rem] w-full max-w-lg max-h-[90vh] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>

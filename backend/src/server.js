@@ -9,10 +9,8 @@ if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET is required. Set it in backend/.env before starting the server.");
 }
 
-// Connect to MongoDB
 await connectDB();
 
-// Create HTTP server and attach Socket.IO
 const httpServer = createServer(app);
 initSocket(httpServer);
 

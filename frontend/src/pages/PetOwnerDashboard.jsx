@@ -52,7 +52,6 @@ export default function PetOwnerDashboard() {
   }, []);
   return (
     <DashboardLayout>
-      {/* Hero Welcome Section */}
       <section className="mb-12 relative overflow-hidden bg-primary-container/20 rounded-[2rem] p-8 md:p-10 flex items-center justify-between border border-primary-container/30 m-4 md:m-8">
         <div className="z-10 max-w-lg">
           <h2 className="text-4xl md:text-5xl font-extrabold text-primary-dim tracking-tight mb-4 font-headline">Welcome back, {user?.name?.split(' ')[0] || "Friend"}!</h2>
@@ -82,12 +81,9 @@ export default function PetOwnerDashboard() {
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary-container blur-3xl opacity-20 -z-10 rounded-full translate-x-1/2 -translate-y-1/2"></div>
       </section>
 
-      {/* Grid Layout */}
       <div className="grid grid-cols-12 gap-8 px-4 md:px-8">
-        {/* Left Column: Pet Cards & Quick Actions */}
         <div className="col-span-12 lg:col-span-8 space-y-10">
           
-          {/* Quick Actions Bento */}
           <div>
             <div className="flex justify-between items-end mb-6">
               <h3 className="text-2xl font-bold tracking-tight font-headline">Quick Actions</h3>
@@ -117,7 +113,6 @@ export default function PetOwnerDashboard() {
             </div>
           </div>
 
-          {/* Pet Profiles Cards */}
           <div>
             <div className="flex justify-between items-end mb-6">
               <h3 className="text-2xl font-bold tracking-tight font-headline">Your Pets</h3>
@@ -184,10 +179,8 @@ export default function PetOwnerDashboard() {
           </div>
         </div>
 
-        {/* Right Column: Bookings & Activity */}
         <div className="col-span-12 lg:col-span-4 space-y-8">
           
-          {/* Upcoming Bookings */}
           <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
             <div className="flex justify-between items-center mb-8">
               <h3 className="text-xl font-bold font-headline">Upcoming Bookings</h3>
@@ -230,7 +223,6 @@ export default function PetOwnerDashboard() {
             </Link>
           </div>
 
-          {/* Health Monitoring Mini-Card */}
           <div className="bg-primary p-8 rounded-[2rem] text-white relative overflow-hidden shadow-xl shadow-primary/20">
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-5">
@@ -262,7 +254,6 @@ export default function PetOwnerDashboard() {
               </div>
             </div>
             
-            {/* Abstract Graphic Background */}
             <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-white rounded-full opacity-5 blur-2xl"></div>
             <div className="absolute -left-10 -top-10 w-32 h-32 bg-[#7cfaed] rounded-full opacity-10 blur-xl"></div>
           </div>

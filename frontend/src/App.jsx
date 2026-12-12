@@ -1,18 +1,19 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import LandingPage from "./pages/LandingPage";
-import AuthPage from "./pages/AuthPage";
-import PetOwnerDashboard from "./pages/PetOwnerDashboard";
-import VetDashboard from "./pages/VetDashboard";
-import CaretakerDashboard from "./pages/CaretakerDashboard";
-import SettingsPage from "./pages/SettingsPage";
-import BookServicePage from "./pages/BookServicePage";
-import CommunityChatPage from "./pages/CommunityChatPage";
-import PetProfilePage from "./pages/PetProfilePage";
-import SmartMatchingPage from "./pages/SmartMatchingPage";
-import EmergencyLocatorPage from "./pages/EmergencyLocatorPage";
-import PaymentPage from "./pages/PaymentPage";
-import MyBookingsPage from "./pages/MyBookingsPage";
-import ReportStoragePage from "./pages/ReportStoragePage";
+const LandingPage = lazy(() => import("./pages/LandingPage"));
+const AuthPage = lazy(() => import("./pages/AuthPage"));
+const PetOwnerDashboard = lazy(() => import("./pages/PetOwnerDashboard"));
+const VetDashboard = lazy(() => import("./pages/VetDashboard"));
+const CaretakerDashboard = lazy(() => import("./pages/CaretakerDashboard"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const BookServicePage = lazy(() => import("./pages/BookServicePage"));
+const CommunityChatPage = lazy(() => import("./pages/CommunityChatPage"));
+const PetProfilePage = lazy(() => import("./pages/PetProfilePage"));
+const SmartMatchingPage = lazy(() => import("./pages/SmartMatchingPage"));
+const EmergencyLocatorPage = lazy(() => import("./pages/EmergencyLocatorPage"));
+const PaymentPage = lazy(() => import("./pages/PaymentPage"));
+const MyBookingsPage = lazy(() => import("./pages/MyBookingsPage"));
+const ReportStoragePage = lazy(() => import("./pages/ReportStoragePage"));
 import ChatbotLauncher from "./components/ChatbotLauncher";
 
 function isAuthenticated() {
@@ -32,23 +33,25 @@ export default function App() {
 
   return (
     <>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/auth" element={<AuthPage />} />
-        <Route path="/pet-owner" element={<ProtectedRoute><PetOwnerDashboard /></ProtectedRoute>} />
-        <Route path="/vet" element={<ProtectedRoute><VetDashboard /></ProtectedRoute>} />
-        <Route path="/caretaker" element={<ProtectedRoute><CaretakerDashboard /></ProtectedRoute>} />
-        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
-        <Route path="/book" element={<ProtectedRoute><BookServicePage /></ProtectedRoute>} />
-        <Route path="/community" element={<ProtectedRoute><CommunityChatPage /></ProtectedRoute>} />
-        <Route path="/pet-profile" element={<ProtectedRoute><PetProfilePage /></ProtectedRoute>} />
-        <Route path="/marketplace" element={<ProtectedRoute><SmartMatchingPage /></ProtectedRoute>} />
-        <Route path="/emergency" element={<ProtectedRoute><EmergencyLocatorPage /></ProtectedRoute>} />
-        <Route path="/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
-        <Route path="/my-bookings" element={<ProtectedRoute><MyBookingsPage /></ProtectedRoute>} />
-        <Route path="/reports" element={<ProtectedRoute><ReportStoragePage /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate replace to="/" />} />
-      </Routes>
+      <Suspense fallback={<div className="p-8 text-center text-slate-600">Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/pet-owner" element={<ProtectedRoute><PetOwnerDashboard /></ProtectedRoute>} />
+          <Route path="/vet" element={<ProtectedRoute><VetDashboard /></ProtectedRoute>} />
+          <Route path="/caretaker" element={<ProtectedRoute><CaretakerDashboard /></ProtectedRoute>} />
+          <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+          <Route path="/book" element={<ProtectedRoute><BookServicePage /></ProtectedRoute>} />
+          <Route path="/community" element={<ProtectedRoute><CommunityChatPage /></ProtectedRoute>} />
+          <Route path="/pet-profile" element={<ProtectedRoute><PetProfilePage /></ProtectedRoute>} />
+          <Route path="/marketplace" element={<ProtectedRoute><SmartMatchingPage /></ProtectedRoute>} />
+          <Route path="/emergency" element={<ProtectedRoute><EmergencyLocatorPage /></ProtectedRoute>} />
+          <Route path="/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
+          <Route path="/my-bookings" element={<ProtectedRoute><MyBookingsPage /></ProtectedRoute>} />
+          <Route path="/reports" element={<ProtectedRoute><ReportStoragePage /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate replace to="/" />} />
+        </Routes>
+      </Suspense>
       {!hideChatbotLauncher && <ChatbotLauncher />}
     </>
   );

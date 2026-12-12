@@ -86,7 +86,6 @@ export default function SmartMatchingPage() {
 
   return (
     <DashboardLayout>
-      {/* Hero */}
       <div className="relative bg-slate-900 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-8 rounded-[3rem] shadow-2xl">
         <div className="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none"
           style={{ backgroundImage: "url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=1200')" }} />
@@ -114,7 +113,6 @@ export default function SmartMatchingPage() {
       </div>
 
       <div className="flex flex-col lg:flex-row p-4 md:p-8 gap-6 md:gap-8">
-        {/* Filters Sidebar */}
         <aside className="w-full lg:w-80 shrink-0">
           <div className="sticky top-28 space-y-4">
             <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-outline-variant/10">
@@ -129,7 +127,6 @@ export default function SmartMatchingPage() {
                 )}
               </div>
 
-              {/* Search */}
               <div className="mb-5">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Search</label>
                 <div className="relative">
@@ -145,7 +142,6 @@ export default function SmartMatchingPage() {
                 </div>
               </div>
 
-              {/* Sort */}
               <div className="mb-5">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Sort By</label>
                 <div className="grid grid-cols-2 gap-2">
@@ -158,7 +154,6 @@ export default function SmartMatchingPage() {
                 </div>
               </div>
 
-              {/* Specialty */}
               {specialties.length > 0 && (
                 <div className="mb-5">
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Specialty</label>
@@ -177,7 +172,6 @@ export default function SmartMatchingPage() {
                 </div>
               )}
 
-              {/* Rating */}
               <div className="mb-5">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Minimum Rating</label>
                 <div className="space-y-2">
@@ -190,7 +184,6 @@ export default function SmartMatchingPage() {
                 </div>
               </div>
 
-              {/* Price */}
               <div className="mb-5">
                 <div className="flex justify-between items-center mb-3">
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Max Rate</label>
@@ -201,7 +194,6 @@ export default function SmartMatchingPage() {
                 <input className="w-full h-2 bg-slate-100 rounded-full appearance-none accent-primary cursor-pointer" max="200" min="10" step="10" type="range" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} />
               </div>
 
-              {/* Near Me */}
               <div>
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Location</label>
                 <button
@@ -222,7 +214,6 @@ export default function SmartMatchingPage() {
           </div>
         </aside>
 
-        {/* Provider Grid */}
         <section className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-3">
             <div>
@@ -266,14 +257,12 @@ export default function SmartMatchingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-6">
               {filtered.map((prov, idx) => (
                 <div key={prov._id} className="bg-white rounded-[2rem] overflow-hidden group hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)] border border-outline-variant/10 transition-all duration-500 hover:-translate-y-1.5 flex flex-col relative">
-                  {/* Ranking badge */}
                   {idx < 3 && geo.hasLocation && sortBy === 'nearest' && (
                     <div className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full text-white text-[11px] font-black flex items-center justify-center shadow-lg ${idx === 0 ? 'bg-amber-400' : idx === 1 ? 'bg-slate-400' : 'bg-amber-700'}`}>
                       #{idx + 1}
                     </div>
                   )}
 
-                  {/* Header */}
                   <div className="h-44 relative overflow-hidden shrink-0 bg-gradient-to-br from-primary-container/30 to-secondary-container/20">
                     {prov.profileImage ? (
                       <img src={prov.profileImage} alt={prov.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />

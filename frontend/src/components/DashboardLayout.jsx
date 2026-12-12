@@ -26,13 +26,11 @@ export default function DashboardLayout({ children }) {
       <div className="md:ml-64 flex-1 flex flex-col h-screen overflow-hidden relative w-full">
         <TopNav user={user} />
         
-        {/* Main Scrolling Canvas */}
         <div className="flex-1 overflow-y-auto custom-scrollbar pb-24 md:pb-0 relative">
            {children}
         </div>
       </div>
 
-      {/* Mobile Bottom Nav */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-50 flex items-center justify-around px-4 pb-safe border-t border-slate-100">
         <Link to={dashboardPath} className="flex flex-col items-center text-primary group">
           <span className="material-symbols-outlined text-[24px]" style={{fontVariationSettings: "'FILL' 1"}}>dashboard</span>

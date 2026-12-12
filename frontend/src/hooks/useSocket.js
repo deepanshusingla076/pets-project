@@ -9,9 +9,6 @@ function resolveSocketUrl() {
   return "http://localhost:5001";
 }
 
-/**
- * Custom hook for Socket.IO connection with JWT auth.
- */
 export function useSocket() {
   const [isConnected, setIsConnected] = useState(false);
   const socketRef = useRef(null);

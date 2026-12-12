@@ -162,7 +162,6 @@ export default function PaymentPage() {
     <DashboardLayout>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-primary/5 px-4 py-8 md:py-12">
         <div className="max-w-5xl mx-auto">
-          {/* Header */}
           <div className="mb-8">
             <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-slate-500 hover:text-slate-700 font-semibold mb-4 group transition-colors">
               <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
@@ -178,9 +177,7 @@ export default function PaymentPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* LEFT: Payment Form */}
             <div className="lg:col-span-3 space-y-5">
-              {/* Method Selector */}
               <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
                 <h2 className="font-bold text-slate-700 mb-4 text-[15px]">Payment Method</h2>
                 <div className="grid grid-cols-3 gap-3">
@@ -201,10 +198,8 @@ export default function PaymentPage() {
                 </div>
               </div>
 
-              {/* Card Form */}
               {paymentMethod === 'card' && (
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-5">
-                  {/* Visual Card Preview */}
                   <div
                     className={`relative h-44 rounded-2xl overflow-hidden cursor-pointer transition-transform duration-700 ${cardFlipped ? 'scale-x-[-1]' : ''}`}
                     style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)' }}
@@ -314,7 +309,6 @@ export default function PaymentPage() {
                 </div>
               )}
 
-              {/* UPI Form */}
               {paymentMethod === 'upi' && (
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-5">
                   <h3 className="font-bold text-slate-700">Choose UPI App</h3>
@@ -346,7 +340,6 @@ export default function PaymentPage() {
                 </div>
               )}
 
-              {/* Net Banking */}
               {paymentMethod === 'netbanking' && (
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
                   <h3 className="font-bold text-slate-700 mb-4">Select Your Bank</h3>
@@ -364,7 +357,6 @@ export default function PaymentPage() {
                 </div>
               )}
 
-              {/* Error */}
               {error && (
                 <div className="px-5 py-4 bg-red-50 border border-red-100 rounded-2xl flex items-center gap-3">
                   <span className="material-symbols-outlined text-red-500 text-[20px]">error</span>
@@ -372,7 +364,6 @@ export default function PaymentPage() {
                 </div>
               )}
 
-              {/* Pay Button */}
               <button
                 onClick={handlePay}
                 disabled={processing}
@@ -397,7 +388,6 @@ export default function PaymentPage() {
               </p>
             </div>
 
-            {/* RIGHT: Order Summary */}
             <div className="lg:col-span-2 space-y-4">
               <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 sticky top-6">
                 <div className="flex items-center gap-3 mb-6">
@@ -407,7 +397,6 @@ export default function PaymentPage() {
                   <h2 className="font-extrabold text-slate-800 text-lg">Order Summary</h2>
                 </div>
 
-                {/* Service Card */}
                 <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4 mb-5">
                   <div className="flex items-start gap-3">
                     <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
@@ -451,7 +440,6 @@ export default function PaymentPage() {
                   </div>
                 </div>
 
-                {/* Trust Badges */}
                 <div className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 gap-3">
                   {[
                     { icon: 'verified_user', label: 'Secure Payment', sub: '256-bit SSL' },

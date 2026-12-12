@@ -77,7 +77,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
           className="bg-white rounded-[2rem] w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
           <div className="flex items-start justify-between gap-4 p-6 border-b border-slate-100 shrink-0">
             <div className="flex gap-4 min-w-0">
               <div className="w-14 h-14 rounded-2xl bg-primary-container/40 flex items-center justify-center shrink-0 overflow-hidden">
@@ -109,7 +108,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
             </button>
           </div>
 
-          {/* Body */}
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {loading && (
               <div className="flex justify-center py-16">
@@ -126,7 +124,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
 
             {!loading && !error && pet && (
               <>
-                {/* Pet overview */}
                 <section className="bg-slate-50 rounded-2xl p-5 border border-slate-100">
                   <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">Pet Information</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -167,7 +164,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
                   )}
                 </section>
 
-                {/* Owner */}
                 {owner && (
                   <section className="bg-white rounded-2xl p-5 border border-slate-100">
                     <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-3">Owner</h3>
@@ -184,7 +180,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
                   </section>
                 )}
 
-                {/* Reports / medical history */}
                 <section>
                   <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">
                     Medical Reports & Documents ({reports.length})
@@ -228,7 +223,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
             )}
           </div>
 
-          {/* Footer actions */}
           {!loading && booking.status === 'PENDING' && onStatusChange && (
             <div className="flex gap-3 p-6 border-t border-slate-100 shrink-0 bg-slate-50/50">
               <button
@@ -250,7 +244,6 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
         </div>
       </div>
 
-      {/* Report preview */}
       {previewReport && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onClick={() => setPreviewReport(null)}>
           <div className="bg-white rounded-[2rem] w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>

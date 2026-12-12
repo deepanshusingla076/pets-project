@@ -68,7 +68,6 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* New Appointment / Book Service CTA */}
       <div className="px-6 mt-6">
         {!isVetOrCaretaker ? (
           <Link to="/book" className="w-full flex justify-center py-4 bg-primary text-on-primary rounded-[1.25rem] font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all text-[15px]">
@@ -82,7 +81,6 @@ export default function Sidebar() {
         )}
       </div>
 
-      {/* User info + logout */}
       <div className="pt-6 border-t border-slate-200/50 mt-auto px-4 space-y-1">
         {user && (
           <div className="flex items-center gap-3 px-4 py-3 mb-2">

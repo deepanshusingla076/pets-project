@@ -36,7 +36,7 @@ export default function AuthPage() {
     if (geo.city && !form.city) {
       setForm(prev => ({ ...prev, city: geo.city }));
     }
-  }, [geo.city]);
+  }, [form.city, geo.city]);
 
   const handleInputChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -110,7 +110,6 @@ export default function AuthPage() {
             <p className="text-[12px] text-slate-500 font-medium">{isLogin?"Sign in to your sanctuary.":"Step into the sanctuary of modern pet care."}</p>
           </div>
 
-          {/* Location Status */}
           <div className={`mb-3 flex items-center gap-2 px-3 py-2 rounded-xl text-[11px] font-bold border ${geo.hasLocation?"bg-emerald-50 border-emerald-200 text-emerald-700":geo.loading?"bg-blue-50 border-blue-200 text-blue-700":"bg-amber-50 border-amber-200 text-amber-700"}`}>
             <span className="material-symbols-outlined text-[14px]">{geo.hasLocation?"my_location":geo.loading?"sync":"location_off"}</span>
             {geo.loading&&"Detecting your location..."}

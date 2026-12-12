@@ -3,7 +3,6 @@ import ForumReply from '../models/ForumReply.js';
 import Group from '../models/Group.js';
 import GroupMessage from '../models/GroupMessage.js';
 
-// --- FORUM THREADS ---
 export const getThreads = async (req, res) => {
   try {
     const { category, group } = req.query;
@@ -89,7 +88,6 @@ export const deleteThread = async (req, res) => {
   }
 };
 
-// --- REPLIES ---
 export const addReply = async (req, res) => {
   const { content } = req.body;
   if (!content) return res.status(400).json({ message: 'Reply content required' });
@@ -114,7 +112,6 @@ export const addReply = async (req, res) => {
   }
 };
 
-// --- GROUPS ---
 export const getGroups = async (req, res) => {
   try {
     const groups = await Group.find()

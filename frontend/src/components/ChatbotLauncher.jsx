@@ -49,7 +49,6 @@ export default function ChatbotLauncher() {
           <div className="absolute -inset-2 bg-primary/20 rounded-[1.75rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
           <span className="material-symbols-outlined text-[30px] group-hover:-rotate-12 transition-transform duration-500 ease-out z-10" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
           
-          {/* Notification dot */}
           <span className="absolute top-0 right-0 w-4 h-4 bg-error rounded-full border-2 border-surface flex items-center justify-center z-20">
             <span className="w-2 h-2 bg-white rounded-full animate-ping"></span>
           </span>

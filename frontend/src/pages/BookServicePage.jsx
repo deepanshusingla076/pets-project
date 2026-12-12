@@ -43,11 +43,6 @@ export default function BookServicePage() {
     if (!stored) { navigate('/auth'); return; }
     getMyPets().then(data => { setPets(data); if (data.length > 0) setSelectedPet(data[0]); }).catch(console.error);
 
-    // pre-select provider from URL param
-    const pid = searchParams.get("providerId");
-    if (pid) {
-      // Will be matched after providers loads
-    }
   }, [navigate]);
 
   const isCaretakerService = selectedService?.providerRole === 'caretaker';
@@ -80,7 +75,7 @@ export default function BookServicePage() {
         setProviders([]);
       })
       .finally(() => setProvidersLoading(false));
-  }, [selectedService]);
+  }, [searchParams, selectedService]);
 
   // Computed price — uses doctor's prorated rate if available, else fallback service price
   const computedPrice = (selectedProvider && selectedProvider.hourlyRate > 0)
@@ -119,14 +114,12 @@ export default function BookServicePage() {
     <DashboardLayout>
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-12">
           <div className="flex flex-col lg:flex-row gap-10 md:gap-14">
-            {/* Left: Progress + Summary */}
             <div className="w-full lg:w-1/3 space-y-8">
               <div>
                 <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-800 font-headline leading-[1.1] mb-3">Book a <span className="text-primary italic">Visit</span></h1>
                 <p className="text-slate-500 text-[15px] font-medium">Schedule professional care in just a few clicks.</p>
               </div>
 
-              {/* Stepper */}
               <div className="hidden md:block space-y-0">
                 {(isCaretakerService
                   ? [
@@ -154,7 +147,6 @@ export default function BookServicePage() {
                 ))}
               </div>
 
-              {/* Summary card */}
               {(selectedService || selectedProvider || selectedPet || selectedDate) && (
                 <div className="bg-surface-container-low p-6 rounded-[2rem] space-y-4 shadow-sm border border-outline-variant/10">
                   <h3 className="font-headline font-extrabold text-[1.1rem] text-slate-800">Booking Summary</h3>
@@ -177,9 +169,7 @@ export default function BookServicePage() {
               )}
             </div>
 
-            {/* Right: Step Content */}
             <div className="w-full lg:w-2/3 space-y-6">
-              {/* Step 1: Select Service */}
               {step === 1 && (
                 <div>
                   <h2 className="text-2xl font-extrabold text-slate-800 font-headline mb-6">What service do you need?</h2>
@@ -201,7 +191,6 @@ export default function BookServicePage() {
                 </div>
               )}
 
-              {/* Step 2 (caretaker): Select Pet */}
               {step === 2 && isCaretakerService && (
                 <div>
                   <h2 className="text-2xl font-extrabold text-slate-800 font-headline mb-2">Which pet needs care?</h2>
@@ -237,7 +226,6 @@ export default function BookServicePage() {
                 </div>
               )}
 
-              {/* Step 2 (vet): Select Provider */}
               {step === 2 && !isCaretakerService && (
                 <div>
                   <h2 className="text-2xl font-extrabold text-slate-800 font-headline mb-2">Choose a {selectedService?.providerRole === 'vet' ? 'Veterinarian' : 'Caretaker'}</h2>
@@ -296,7 +284,6 @@ export default function BookServicePage() {
                 </div>
               )}
 
-              {/* Step 3 (vet): Select Pet */}
               {step === 3 && !isCaretakerService && (
                 <div>
                   <h2 className="text-2xl font-extrabold text-slate-800 font-headline mb-6">Which pet is this for?</h2>
@@ -332,12 +319,10 @@ export default function BookServicePage() {
                 </div>
               )}
 
-              {/* Step 3 (caretaker) / 4 (vet): Date, Time & Duration */}
               {((isCaretakerService && step === 3) || (!isCaretakerService && step === 4)) && (
                 <div className="space-y-6">
                   <h2 className="text-2xl font-extrabold text-slate-800 font-headline">Schedule your visit</h2>
 
-                  {/* Duration Selector */}
                   <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-outline-variant/10">
                     <h4 className="font-extrabold text-slate-800 text-[1.1rem] font-headline mb-4">How long do you need?</h4>
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
@@ -353,7 +338,6 @@ export default function BookServicePage() {
                     </div>
                   </div>
 
-                  {/* Calendar */}
                   <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-outline-variant/10">
                     <div className="flex justify-between items-center mb-6">
                       <h4 className="font-extrabold text-slate-800 text-lg">{monthName(calMonth.month)} {calMonth.year}</h4>
@@ -393,7 +377,6 @@ export default function BookServicePage() {
                     </div>
                   </div>
 
-                  {/* Time Slots */}
                   {selectedDate && (
                     <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-outline-variant/10">
                       <h4 className="font-extrabold text-slate-800 text-[1.1rem] font-headline mb-6">Available Time Slots</h4>

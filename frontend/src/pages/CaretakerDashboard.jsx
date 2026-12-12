@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getMyBookings, updateBookingStatus } from '../lib/api';
 import DashboardLayout from '../components/DashboardLayout';
@@ -14,20 +14,20 @@ export default function CaretakerDashboard() {
   const today = new Date();
   const greeting = today.getHours() < 12 ? "Good morning" : today.getHours() < 18 ? "Good afternoon" : "Good evening";
 
-  useEffect(() => {
-    const stored = localStorage.getItem("petconnect_user");
-    if (!stored) { navigate('/auth'); return; }
-    setUser(JSON.parse(stored));
-    loadBookings();
-  }, [navigate]);
-
-  const loadBookings = () => {
+  const loadBookings = useCallback(() => {
     setLoading(true);
     getMyBookings()
       .then(data => setAppointments(data || []))
       .catch(console.error)
       .finally(() => setLoading(false));
-  };
+  }, []);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("petconnect_user");
+    if (!stored) { navigate('/auth'); return; }
+    setUser(JSON.parse(stored));
+    loadBookings();
+  }, [loadBookings, navigate]);
 
   const openRequests = appointments.filter(a => !a.provider && a.status === 'PENDING');
   const myBookings = appointments.filter(a => a.provider);
@@ -120,7 +120,6 @@ export default function CaretakerDashboard() {
         )}
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8">
-          {/* Open service requests */}
           <section className="space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-extrabold text-slate-800 font-headline">Service Requests</h2>
@@ -146,7 +145,6 @@ export default function CaretakerDashboard() {
             )}
           </section>
 
-          {/* My accepted bookings */}
           <section className="space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-extrabold text-slate-800 font-headline">My Bookings</h2>

@@ -99,7 +99,6 @@ export default function SettingsPage() {
   return (
     <DashboardLayout>
       <div className="p-4 md:p-8 max-w-5xl mx-auto">
-        {/* Header */}
         <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div className="w-20 h-20 rounded-3xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 text-white font-black text-3xl">
             {user?.name?.charAt(0).toUpperCase() || "?"}
@@ -110,7 +109,6 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* Tab Navigation */}
         <div className="flex gap-6 border-b border-slate-200 mb-8 overflow-x-auto">
           {[
             { id: "profile", label: "Profile", icon: "person" },
@@ -128,10 +126,8 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        {/* Profile Tab */}
         {activeTab === "profile" && (
           <form onSubmit={handleSave} className="space-y-8">
-            {/* Basic Info */}
             <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
               <h2 className="text-xl font-extrabold text-slate-800 font-headline mb-6">Personal Information</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -158,7 +154,6 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            {/* Provider-specific fields */}
             {(user?.role === "vet" || user?.role === "caretaker") && (
               <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
                 <h2 className="text-xl font-extrabold text-slate-800 font-headline mb-6">Professional Details</h2>
@@ -207,7 +202,6 @@ export default function SettingsPage() {
               </div>
             )}
 
-            {/* Account info */}
             <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
               <h2 className="text-xl font-extrabold text-slate-800 font-headline mb-6">Account Details</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -242,7 +236,6 @@ export default function SettingsPage() {
           </form>
         )}
 
-        {/* Notifications Tab */}
         {activeTab === "notifications" && (
           <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-outline-variant/10 space-y-6">
             <h2 className="text-xl font-extrabold text-slate-800 font-headline mb-6">Notification Preferences</h2>
@@ -265,7 +258,6 @@ export default function SettingsPage() {
           </div>
         )}
 
-        {/* Security Tab */}
         {activeTab === "security" && (
           <div className="space-y-6">
             <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">

@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// ── AUTH ─────────────────────────────────────────────────────────────────────
 export const registerSchema = z.object({
   name: z.string().min(1, "Name is required").max(100),
   email: z.string().email("Invalid email"),
@@ -25,7 +24,6 @@ export const loginSchema = z.object({
   longitude: z.number().optional(),
 });
 
-// ── LOCATION ─────────────────────────────────────────────────────────────────
 export const updateLocationSchema = z.object({
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
@@ -40,7 +38,6 @@ export const nearbyQuerySchema = z.object({
   role: z.enum(["vet", "caretaker"]).optional(),
 });
 
-// ── BOOKING ──────────────────────────────────────────────────────────────────
 export const createBookingSchema = z.object({
   petId: z.string().min(1),
   providerId: z.string().min(1),
@@ -51,7 +48,6 @@ export const createBookingSchema = z.object({
   durationMinutes: z.number().optional(),
 });
 
-// ── PET ──────────────────────────────────────────────────────────────────────
 export const createPetSchema = z.object({
   name: z.string().min(1, "Pet name is required"),
   species: z.string().min(1, "Species is required"),
