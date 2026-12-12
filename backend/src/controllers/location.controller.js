@@ -25,7 +25,7 @@ export async function updateLocation(req, res, next) {
     if (state) update.state = state;
 
     const user = await User.findByIdAndUpdate(req.user.userId, update, {
-      new: true,
+      returnDocument: "after",
     }).select("-password");
 
     if (!user) throw new AppError("User not found", 404);

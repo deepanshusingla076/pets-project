@@ -169,7 +169,7 @@ export async function updateMe(req, res) {
       };
     }
 
-    const user = await User.findByIdAndUpdate(req.user.userId, updates, { new: true }).select("-password");
+    const user = await User.findByIdAndUpdate(req.user.userId, updates, { returnDocument: "after" }).select("-password");
     if (!user) return res.status(404).json({ error: "User not found" });
 
     return res.json(buildUserResponse(user));
