@@ -3,6 +3,7 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import { getAllowedOrigins } from "./config/allowedOrigins.js";
+import { connectDB } from "./config/db.js";
 import chatbotRouter from "./routes/chatbot.js";
 import contactRouter from "./routes/contact.js";
 import authRouter from "./routes/auth.routes.js";
@@ -41,6 +42,15 @@ app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "petconnect-backend" });
+});
+
+app.use("/api", async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.use("/api/auth", authRouter);
