@@ -12,7 +12,7 @@ Start MongoDB from the project root:
 docker compose --env-file database/.env.example -f database/docker-compose.yml up -d
 ```
 
-Create `backend/.env` and `frontend/.env` from their `.env.example` files if they do not already exist. If `backend/.env` is already present, check that its MongoDB URI matches the local container. Replace `JWT_SECRET` with a random value before using the app beyond local development. Gemini and email settings are optional.
+Create `backend/.env` and `frontend/.env` from their `.env.example` files if they do not already exist. If `backend/.env` is already present, check that its MongoDB URI matches the local container. Replace `JWT_SECRET` with a random value. Set `GEMINI_API_KEY` in `backend/.env` to enable chat; email settings are optional.
 
 In separate terminals, start the backend and frontend:
 

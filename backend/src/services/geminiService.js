@@ -1,5 +1,5 @@
-const GEMINI_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 export async function askGemini(prompt) {
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
@@ -8,10 +8,11 @@ export async function askGemini(prompt) {
     throw new Error("GEMINI_API_KEY is missing");
   }
 
-  const response = await fetch(`${GEMINI_URL}?key=${apiKey}`, {
+  const response = await fetch(GEMINI_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "x-goog-api-key": apiKey,
     },
     body: JSON.stringify({
       contents: [
@@ -29,9 +30,7 @@ export async function askGemini(prompt) {
 
   if (!response.ok) {
     const errorBody = await response.text();
-    throw new Error(
-      `Gemini request failed (${response.status}). Check GEMINI_API_KEY and API access. Raw: ${errorBody}`
-    );
+    throw new Error(`Gemini request failed (${response.status}): ${errorBody}`);
   }
 
   const payload = await response.json();
@@ -39,7 +38,16 @@ export async function askGemini(prompt) {
     payload?.candidates?.[0]?.content?.parts
       ?.map((part) => part?.text)
       .filter(Boolean)
-      .join("\n") || "I could not generate a response right now.";
+      .join("\n")
+      .trim();
 
+  if (!text) {
+    const reason = payload?.promptFeedback?.blockReason;
+    throw new Error(
+      reason
+        ? `Gemini could not answer this message (${reason}). Try rephrasing it.`
+        : "Gemini returned an empty response."
+    );
+  }
   return text;
 }

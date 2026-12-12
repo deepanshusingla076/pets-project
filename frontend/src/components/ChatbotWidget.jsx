@@ -24,11 +24,14 @@ export default function ChatbotWidget({ messages, setMessages, onClose }) {
     setLoading(true);
 
     try {
-      const response = await sendChatbotMessage(input);
+      const response = await sendChatbotMessage(input.trim());
       const botMessage = { role: "bot", content: response.reply };
       setMessages((prev) => [...prev, botMessage]);
-    } catch {
-      setMessages((prev) => [...prev, { role: "bot", content: "I'm sorry, I'm having trouble connecting right now. Please try again later." }]);
+    } catch (error) {
+      const message =
+        error.response?.data?.error ||
+        "Could not reach the chat service. Check the backend connection and try again.";
+      setMessages((prev) => [...prev, { role: "bot", content: message }]);
     } finally {
       setLoading(false);
     }
@@ -46,7 +49,7 @@ export default function ChatbotWidget({ messages, setMessages, onClose }) {
             <h3 className="font-headline font-extrabold text-[17px] tracking-tight text-white mb-0.5">PetConnect AI</h3>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 bg-primary-fixed rounded-full animate-pulse shadow-[0_0_8px_rgba(121,247,234,0.6)]"></span>
-              <span className="text-[10px] font-black uppercase tracking-widest opacity-80">Always Online</span>
+              <span className="text-[10px] font-black uppercase tracking-widest opacity-80">Pet care assistant</span>
             </div>
           </div>
         </div>
