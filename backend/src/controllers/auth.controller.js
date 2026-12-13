@@ -161,7 +161,6 @@ export async function updateMe(req, res) {
       if (req.body[field] !== undefined) updates[field] = req.body[field];
     });
 
-    // Handle location update
     if (req.body.latitude && req.body.longitude) {
       updates.location = {
         type: "Point",

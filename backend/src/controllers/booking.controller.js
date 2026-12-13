@@ -1,5 +1,7 @@
+import mongoose from "mongoose";
 import Appointment from "../models/Appointment.js";
 import Report from "../models/Report.js";
+import { validateBookingTransition } from "../utils/bookingStatus.js";
 
 const CARETAKER_SERVICES = [
   "Full Grooming",
@@ -58,6 +60,39 @@ export const getMyBookings = async (req, res) => {
   }
 };
 
+// @route   GET /api/bookings/availability
+// @desc    Get reserved vet time slots for a date
+export const getUnavailableSlots = async (req, res) => {
+  const { providerId, date } = req.query;
+  const appointmentDate = new Date(date);
+
+  if (
+    !providerId ||
+    !mongoose.Types.ObjectId.isValid(providerId) ||
+    !date ||
+    Number.isNaN(appointmentDate.getTime())
+  ) {
+    return res.status(400).json({ message: "Please provide a valid providerId and date" });
+  }
+
+  try {
+    const slots = await Appointment.find({
+      provider: providerId,
+      providerRole: "vet",
+      date: appointmentDate,
+      $or: [
+        { slotReserved: true },
+        { status: { $in: ["APPROVED", "CONFIRMED"] } },
+      ],
+    }).distinct("timeSlot");
+
+    res.json({ slots });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error retrieving appointment availability" });
+  }
+};
+
 // @route   POST /api/bookings
 // @desc    Book a new service
 export const createBooking = async (req, res) => {
@@ -81,6 +116,11 @@ export const createBooking = async (req, res) => {
   const role =
     providerRole || (isCaretakerServiceName(serviceName) ? "caretaker" : "vet");
   const isOpenCaretakerRequest = role === "caretaker" && !providerId;
+  const appointmentDate = new Date(date);
+
+  if (Number.isNaN(appointmentDate.getTime())) {
+    return res.status(400).json({ message: "Please provide a valid appointment date" });
+  }
 
   if (role === "vet" && !providerId) {
     return res.status(400).json({
@@ -89,16 +129,33 @@ export const createBooking = async (req, res) => {
   }
 
   try {
+    if (role === "vet") {
+      const slotIsReserved = await Appointment.exists({
+        provider: providerId,
+        providerRole: "vet",
+        date: appointmentDate,
+        timeSlot,
+        $or: [
+          { slotReserved: true },
+          { status: { $in: ["APPROVED", "CONFIRMED"] } },
+        ],
+      });
+
+      if (slotIsReserved) {
+        return res.status(409).json({ message: "This appointment time is no longer available" });
+      }
+    }
+
     const newAppointment = new Appointment({
       owner: req.user.userId,
       pet: petId,
       provider: providerId || null,
       providerRole: role,
       serviceName: serviceName || "General Service",
-      date,
+      date: appointmentDate,
       timeSlot,
       durationMinutes: durationMinutes || 30,
-      status: isOpenCaretakerRequest ? "PENDING" : "CONFIRMED",
+      status: role === "vet" || isOpenCaretakerRequest ? "PENDING" : "CONFIRMED",
       price: price || 0,
     });
 
@@ -152,25 +209,53 @@ export const acceptBooking = async (req, res) => {
 };
 
 // @route   PUT /api/bookings/:id/status
-// @desc    Update booking status (e.g. CONFIRMED, CANCELLED, COMPLETED)
+// @desc    Update booking status through provider approval and owner payment
 export const updateBookingStatus = async (req, res) => {
   try {
     const { status } = req.body;
-    const validStatuses = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"];
-    if (!validStatuses.includes(status)) {
-      return res.status(400).json({ message: "Invalid status" });
-    }
-
     const appointment = await Appointment.findById(req.params.id);
     if (!appointment) return res.status(404).json({ message: "Booking not found" });
 
     const isProvider =
       appointment.provider &&
-      appointment.provider.toString() === req.user.userId;
-    const isOwner = appointment.owner.toString() === req.user.userId;
+      appointment.provider.toString() === req.user.userId &&
+      appointment.providerRole === req.user.role;
+    const isOwner =
+      req.user.role === "owner" &&
+      appointment.owner.toString() === req.user.userId;
 
-    if (!isProvider && !isOwner) {
-      return res.status(401).json({ message: "Not authorized" });
+    const transitionError = validateBookingTransition({
+      requestedStatus: status,
+      currentStatus: appointment.status,
+      isProvider,
+      isOwner,
+      providerRole: appointment.providerRole,
+    });
+    if (transitionError) {
+      return res.status(transitionError.statusCode).json({ message: transitionError.message });
+    }
+
+    if (status === "APPROVED") {
+      const slotIsReserved = await Appointment.exists({
+        _id: { $ne: appointment._id },
+        provider: appointment.provider,
+        date: appointment.date,
+        timeSlot: appointment.timeSlot,
+        $or: [
+          { slotReserved: true },
+          { status: { $in: ["APPROVED", "CONFIRMED"] } },
+        ],
+      });
+
+      if (slotIsReserved) {
+        return res.status(409).json({ message: "Another appointment has already reserved this time" });
+      }
+
+      appointment.slotReserved = true;
+    }
+
+    if (status === "CANCELLED") {
+      appointment.slotReserved = false;
     }
 
     appointment.status = status;
@@ -179,6 +264,9 @@ export const updateBookingStatus = async (req, res) => {
     res.json(appointment);
   } catch (error) {
     console.error(error);
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "Another appointment has already reserved this time" });
+    }
     res.status(500).json({ message: "Server error updating booking" });
   }
 };

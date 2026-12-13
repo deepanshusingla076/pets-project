@@ -9,13 +9,14 @@ export default function VetDashboard() {
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedAppointment, setSelectedAppointment] = useState(null);
+  const [statusError, setStatusError] = useState('');
   const navigate = useNavigate();
 
   const today = new Date();
   const greeting = today.getHours() < 12 ? "Good morning" : today.getHours() < 18 ? "Good afternoon" : "Good evening";
 
-  const loadBookings = useCallback(() => {
-    setLoading(true);
+  const loadBookings = useCallback((showLoading = false) => {
+    if (showLoading) setLoading(true);
     getMyBookings()
       .then(data => setAppointments(data || []))
       .catch(console.error)
@@ -26,23 +27,32 @@ export default function VetDashboard() {
     const stored = localStorage.getItem("petconnect_user");
     if (!stored) { navigate('/auth'); return; }
     setUser(JSON.parse(stored));
-    loadBookings();
+    loadBookings(true);
+    const refresh = window.setInterval(loadBookings, 10000);
+    return () => window.clearInterval(refresh);
   }, [loadBookings, navigate]);
 
   const todayApts = appointments.filter(a => new Date(a.date).toDateString() === today.toDateString());
+  const pendingRequests = appointments.filter(a => a.status === 'PENDING');
 
   const handleStatus = async (id, status) => {
+    setStatusError('');
     try {
       await updateBookingStatus(id, status);
       setSelectedAppointment(null);
       loadBookings();
-    } catch (err) { console.error(err); }
+    } catch (err) {
+      console.error(err);
+      setStatusError(err.message || 'Could not update this appointment request.');
+    }
   };
 
   const statusBadge = (status) => ({
     PENDING: 'bg-amber-100 text-amber-700',
+    APPROVED: 'bg-blue-100 text-blue-700',
     CONFIRMED: 'bg-green-100 text-green-700',
     CANCELLED: 'bg-red-100 text-red-700',
+    REJECTED: 'bg-red-100 text-red-700',
     COMPLETED: 'bg-primary-container/40 text-primary',
   }[status] || 'bg-slate-100 text-slate-600');
 
@@ -85,8 +95,8 @@ export default function VetDashboard() {
       </p>
       {showActions && apt.status === 'PENDING' && (
         <div className="flex gap-3" onClick={(e) => e.stopPropagation()}>
-          <button type="button" onClick={() => handleStatus(apt._id, 'CONFIRMED')} className="flex-1 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary-dim transition-all shadow-md shadow-primary/20 active:scale-95">Accept</button>
-          <button type="button" onClick={() => handleStatus(apt._id, 'CANCELLED')} className="flex-1 py-3 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm hover:bg-red-50 hover:text-error transition-all">Decline</button>
+          <button type="button" onClick={() => handleStatus(apt._id, 'APPROVED')} className="flex-1 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary-dim transition-all shadow-md shadow-primary/20 active:scale-95">Approve Request</button>
+          <button type="button" onClick={() => handleStatus(apt._id, 'REJECTED')} className="flex-1 py-3 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm hover:bg-red-50 hover:text-error transition-all">Decline</button>
         </div>
       )}
     </div>
@@ -99,7 +109,7 @@ export default function VetDashboard() {
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold text-slate-800 font-headline">{greeting}, Dr. {user?.name?.split(' ')[0] || '...'} 👋</h1>
             <p className="text-slate-500 mt-1 font-medium">
-              {loading ? 'Loading your schedule...' : `${todayApts.length} booking${todayApts.length !== 1 ? 's' : ''} today · ${appointments.length} total booking${appointments.length !== 1 ? 's' : ''}`}
+              {loading ? 'Loading your schedule...' : `${pendingRequests.length} request${pendingRequests.length !== 1 ? 's' : ''} awaiting approval · ${todayApts.length} booking${todayApts.length !== 1 ? 's' : ''} today`}
             </p>
           </div>
           <div className="flex gap-3">
@@ -129,6 +139,12 @@ export default function VetDashboard() {
           </div>
         )}
 
+        {statusError && (
+          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+            {statusError}
+          </p>
+        )}
+
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8">
           <section className="space-y-5">
             <div className="flex items-center justify-between">
@@ -156,7 +172,7 @@ export default function VetDashboard() {
 
           <section className="space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-extrabold text-slate-800 font-headline">All Bookings</h2>
+              <h2 className="text-xl font-extrabold text-slate-800 font-headline">Appointment Requests & Bookings</h2>
               <span className="text-sm text-slate-400 font-medium">{appointments.length} total</span>
             </div>
 
@@ -191,8 +207,8 @@ export default function VetDashboard() {
                         <span className={`text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-widest ${statusBadge(apt.status)}`}>{apt.status}</span>
                         {apt.status === 'PENDING' && (
                           <div className="flex gap-1.5">
-                            <button type="button" onClick={() => handleStatus(apt._id, 'CONFIRMED')} className="px-2.5 py-1 bg-primary text-white rounded-lg text-[10px] font-bold hover:bg-primary-dim transition-all">Accept</button>
-                            <button type="button" onClick={() => handleStatus(apt._id, 'CANCELLED')} className="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg text-[10px] font-bold hover:bg-red-50 hover:text-error transition-all">Decline</button>
+                            <button type="button" onClick={() => handleStatus(apt._id, 'APPROVED')} className="px-2.5 py-1 bg-primary text-white rounded-lg text-[10px] font-bold hover:bg-primary-dim transition-all">Approve</button>
+                            <button type="button" onClick={() => handleStatus(apt._id, 'REJECTED')} className="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg text-[10px] font-bold hover:bg-red-50 hover:text-error transition-all">Decline</button>
                           </div>
                         )}
                       </div>

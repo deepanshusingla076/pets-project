@@ -38,10 +38,14 @@ const appointmentSchema = new mongoose.Schema(
       type: Number,
       default: 30,
     },
+    slotReserved: {
+      type: Boolean,
+      default: false,
+    },
     status: {
       type: String,
-      enum: ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"],
-      default: "CONFIRMED",
+      enum: ["PENDING", "APPROVED", "CONFIRMED", "COMPLETED", "CANCELLED", "REJECTED"],
+      default: "PENDING",
     },
     price: {
       type: Number,
@@ -49,6 +53,11 @@ const appointmentSchema = new mongoose.Schema(
     },
   },
   { timestamps: true }
+);
+
+appointmentSchema.index(
+  { provider: 1, date: 1, timeSlot: 1 },
+  { unique: true, partialFilterExpression: { slotReserved: true } }
 );
 
 export default mongoose.model("Appointment", appointmentSchema);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { getMyPets, getProviders } from '../lib/api';
+import { createBooking, getMyPets, getProviders, getUnavailableSlots } from '../lib/api';
 import DashboardLayout from '../components/DashboardLayout';
 
 const SERVICES = [
@@ -28,13 +28,17 @@ export default function BookServicePage() {
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
   const [selectedDuration, setSelectedDuration] = useState(60);
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [bookingError, setBookingError] = useState('');
+  const [unavailableSlots, setUnavailableSlots] = useState([]);
+  const [availabilityLoading, setAvailabilityLoading] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState('');
+  const [availabilityRetry, setAvailabilityRetry] = useState(0);
   const [providersLoading, setProvidersLoading] = useState(false);
   const [providersError, setProvidersError] = useState('');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  // Current month calendar
   const today = new Date();
   const [calMonth, setCalMonth] = useState({ month: today.getMonth(), year: today.getFullYear() });
 
@@ -47,7 +51,6 @@ export default function BookServicePage() {
 
   const isCaretakerService = selectedService?.providerRole === 'caretaker';
 
-  // Load providers when vet service selected
   useEffect(() => {
     if (!selectedService || selectedService.providerRole === 'caretaker') return;
     setProvidersLoading(true);
@@ -77,35 +80,81 @@ export default function BookServicePage() {
       .finally(() => setProvidersLoading(false));
   }, [searchParams, selectedService]);
 
+  useEffect(() => {
+    if (isCaretakerService || !selectedProvider || !selectedDate) {
+      setUnavailableSlots([]);
+      setAvailabilityLoading(false);
+      setAvailabilityError('');
+      return;
+    }
+
+    let active = true;
+    setAvailabilityLoading(true);
+    setAvailabilityError('');
+    setUnavailableSlots([]);
+    getUnavailableSlots(selectedProvider._id, selectedDate.toISOString())
+      .then((slots) => {
+        if (active) setUnavailableSlots(slots);
+      })
+      .catch((error) => {
+        console.error(error);
+        if (active) {
+          setUnavailableSlots([]);
+          setAvailabilityError(error.message || "Could not check the doctor's available times. Try again.");
+        }
+      })
+      .finally(() => {
+        if (active) setAvailabilityLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [availabilityRetry, isCaretakerService, selectedDate, selectedProvider]);
+
   // Computed price — uses doctor's prorated rate if available, else fallback service price
   const computedPrice = (selectedProvider && selectedProvider.hourlyRate > 0)
     ? Math.round(selectedProvider.hourlyRate * (selectedDuration / 60))
     : Math.round((selectedService?.price || 0) * (selectedDuration / 60));
 
-  const handleBooking = () => {
+  const handleBooking = async () => {
     if (!selectedService || !selectedPet || !selectedDate || !selectedTime) return;
     if (!isCaretakerService && !selectedProvider) return;
 
-    navigate('/payment', {
-      state: {
-        bookingData: {
-          petId: selectedPet._id,
-          petName: selectedPet.name,
-          providerId: selectedProvider?._id,
-          providerName: selectedProvider?.name,
-          providerRole: selectedService.providerRole,
-          isOpenRequest: isCaretakerService,
-          serviceName: selectedService.label,
-          date: selectedDate.toISOString(),
-          timeSlot: selectedTime,
-          price: computedPrice,
-          durationMinutes: selectedDuration,
-        }
-      }
-    });
+    const bookingData = {
+      petId: selectedPet._id,
+      petName: selectedPet.name,
+      providerId: selectedProvider?._id,
+      providerName: selectedProvider?.name,
+      providerRole: selectedService.providerRole,
+      isOpenRequest: isCaretakerService,
+      serviceName: selectedService.label,
+      date: selectedDate.toISOString(),
+      timeSlot: selectedTime,
+      price: computedPrice,
+      durationMinutes: selectedDuration,
+    };
+
+    if (isCaretakerService) {
+      navigate('/payment', { state: { bookingData } });
+      return;
+    }
+
+    setBookingError('');
+    setLoading(true);
+    try {
+      await createBooking(bookingData);
+      navigate('/my-bookings', {
+        state: { requestSent: true, providerName: selectedProvider.name },
+      });
+    } catch (error) {
+      console.error(error);
+      setBookingError(error.message || 'Unable to send your appointment request. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // Calendar helpers
   const getDaysInMonth = (month, year) => new Date(year, month + 1, 0).getDate();
   const getFirstDayOfMonth = (month, year) => new Date(year, month, 1).getDay();
   const monthName = (m) => new Date(2000, m, 1).toLocaleString('default', { month: 'long' });
@@ -251,7 +300,7 @@ export default function BookServicePage() {
                       {providers.map(prov => (
                         <button
                           key={prov._id}
-                          onClick={() => { setSelectedProvider(prov); setStep(3); }}
+                          onClick={() => { setSelectedProvider(prov); setSelectedTime(null); setStep(3); }}
                           className={`p-5 rounded-2xl border-2 text-left transition-all hover:shadow-md hover:-translate-y-0.5 ${selectedProvider?._id === prov._id ? 'border-primary bg-primary/5' : 'border-slate-100 bg-white hover:border-primary/30'}`}
                         >
                           <div className="flex items-start gap-4">
@@ -367,7 +416,7 @@ export default function BookServicePage() {
                           <button
                             key={day}
                             disabled={isPast}
-                            onClick={() => setSelectedDate(dateObj)}
+                            onClick={() => { setSelectedDate(dateObj); setSelectedTime(null); }}
                             className={`py-2.5 text-[15px] font-bold rounded-xl transition-all ${isPast ? 'text-slate-300 cursor-not-allowed' : isSelected ? 'bg-primary text-white shadow-lg shadow-primary/40' : isToday ? 'border-2 border-primary text-primary' : 'text-slate-600 hover:bg-primary-container/30 hover:text-primary'}`}
                           >
                             {day}
@@ -380,17 +429,37 @@ export default function BookServicePage() {
                   {selectedDate && (
                     <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-outline-variant/10">
                       <h4 className="font-extrabold text-slate-800 text-[1.1rem] font-headline mb-6">Available Time Slots</h4>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                        {TIME_SLOTS.map(slot => (
+                      {availabilityError && (
+                        <p role="alert" className="mb-4 text-sm text-red-600">
+                          {availabilityError}{' '}
                           <button
-                            key={slot}
-                            onClick={() => setSelectedTime(slot)}
-                            className={`p-4 rounded-[1.2rem] border-2 text-center transition-all ${selectedTime === slot ? 'border-primary bg-primary/5 shadow-md text-primary' : 'border-slate-100 hover:border-primary/40 bg-[#fafcfc] text-slate-700'}`}
+                            type="button"
+                            onClick={() => setAvailabilityRetry((retry) => retry + 1)}
+                            className="font-bold underline"
                           >
-                            <span className="block text-[16px] font-extrabold mb-1">{slot}</span>
-                            <span className="text-[11px] font-bold uppercase tracking-widest opacity-60">{selectedTime === slot ? 'Selected' : 'Available'}</span>
+                            Retry
                           </button>
-                        ))}
+                        </p>
+                      )}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        {TIME_SLOTS.map(slot => {
+                          const isUnavailable = unavailableSlots.includes(slot);
+                          const availabilityUnknown = Boolean(availabilityError);
+                          return (
+                            <button
+                              key={slot}
+                              type="button"
+                              disabled={availabilityLoading || availabilityUnknown || isUnavailable}
+                              onClick={() => setSelectedTime(slot)}
+                              className={`p-4 rounded-[1.2rem] border-2 text-center transition-all disabled:cursor-not-allowed ${isUnavailable || availabilityUnknown ? 'border-slate-200 bg-slate-100 text-slate-400' : selectedTime === slot ? 'border-primary bg-primary/5 shadow-md text-primary' : 'border-slate-100 hover:border-primary/40 bg-[#fafcfc] text-slate-700'}`}
+                            >
+                              <span className="block text-[16px] font-extrabold mb-1">{slot}</span>
+                              <span className="text-[11px] font-bold uppercase tracking-widest opacity-60">
+                                {availabilityLoading ? 'Checking' : availabilityUnknown ? 'Not checked' : isUnavailable ? 'Booked' : selectedTime === slot ? 'Selected' : 'Available'}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -401,16 +470,26 @@ export default function BookServicePage() {
                     </button>
                     <button
                       onClick={handleBooking}
-                      disabled={loading || !selectedDate || !selectedTime}
+                      disabled={
+                        loading ||
+                        !selectedDate ||
+                        !selectedTime ||
+                        (!isCaretakerService && (availabilityLoading || Boolean(availabilityError)))
+                      }
                       className="w-full sm:w-auto px-10 py-4 bg-primary hover:bg-primary-dim text-white font-bold text-[16px] rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl transition-all flex justify-center items-center gap-3 hover:-translate-y-0.5 active:scale-95 disabled:opacity-50"
                     >
                       {loading ? (
-                        <span className="flex items-center gap-2"><span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>Confirming...</span>
+                        <span className="flex items-center gap-2"><span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>Sending request...</span>
                       ) : (
-                        <>Proceed to Pay ₹{computedPrice} <span className="material-symbols-outlined text-[20px]">lock</span></>
+                        isCaretakerService
+                          ? <>Proceed to Pay ₹{computedPrice} <span className="material-symbols-outlined text-[20px]">lock</span></>
+                          : <>Send Appointment Request <span className="material-symbols-outlined text-[20px]">send</span></>
                       )}
                     </button>
                   </div>
+                  {bookingError && (
+                    <p role="alert" className="text-sm font-medium text-red-600">{bookingError}</p>
+                  )}
                 </div>
               )}
             </div>

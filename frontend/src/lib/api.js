@@ -1,10 +1,9 @@
 ﻿import axios from 'axios';
 
-// In dev, default to same-origin `/api` (Vite proxies to the backend). Production default avoids macOS :5000 (AirPlay).
+// Development uses Vite's local API proxy; VITE_API_BASE_URL is for production builds.
 const RAW_API_URL =
   import.meta.env.VITE_API_URL ||
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV ? '' : 'http://localhost:5001');
+  (import.meta.env.DEV ? '' : import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001');
 
 const API_URL = RAW_API_URL.replace(/\/$/, '').endsWith('/api')
   ? RAW_API_URL.replace(/\/$/, '')
@@ -287,6 +286,13 @@ export const sendChatbotMessage = async (message) => {
 export const getMyBookings = async () => {
   const response = await api.get('/bookings');
   return response.data;
+};
+
+export const getUnavailableSlots = async (providerId, date) => {
+  const response = await api.get('/bookings/availability', {
+    params: { providerId, date },
+  });
+  return response.data.slots;
 };
 
 export const createBooking = async (bookingData) => {

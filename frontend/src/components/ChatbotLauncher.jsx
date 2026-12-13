@@ -12,7 +12,6 @@ export default function ChatbotLauncher() {
   ]);
   const wrapperRef = useRef(null);
 
-  // Close when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {

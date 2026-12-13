@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getMyBookings } from '../lib/api';
 import DashboardLayout from '../components/DashboardLayout';
 
@@ -7,12 +7,46 @@ export default function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const location = useLocation();
   const getStatusChipClasses = (status) => {
     if (status === 'CONFIRMED') return 'bg-green-100 text-green-700';
+    if (status === 'APPROVED') return 'bg-blue-100 text-blue-700';
     if (status === 'PENDING') return 'bg-amber-100 text-amber-700';
     if (status === 'CANCELLED') return 'bg-red-100 text-red-700';
+    if (status === 'REJECTED') return 'bg-red-100 text-red-700';
     return 'bg-slate-100 text-slate-500';
   };
+
+  const payForBooking = (booking) => {
+    navigate('/payment', {
+      state: {
+        bookingData: {
+          existingBookingId: booking._id,
+          petId: booking.pet?._id,
+          petName: booking.pet?.name,
+          providerId: booking.provider?._id,
+          providerName: booking.provider?.name,
+          providerRole: booking.providerRole,
+          serviceName: booking.serviceName,
+          date: booking.date,
+          timeSlot: booking.timeSlot,
+          price: booking.price,
+          durationMinutes: booking.durationMinutes,
+        },
+      },
+    });
+  };
+
+  const loadBookings = useCallback(async () => {
+    try {
+      const bookingsData = await getMyBookings();
+      setBookings(bookingsData);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     const stored = localStorage.getItem("petconnect_user");
@@ -21,18 +55,10 @@ export default function MyBookingsPage() {
       return;
     }
 
-    async function loadBookings() {
-      try {
-        const bookingsData = await getMyBookings();
-        setBookings(bookingsData);
-      } catch(err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
     loadBookings();
-  }, [navigate]);
+    const refresh = window.setInterval(loadBookings, 10000);
+    return () => window.clearInterval(refresh);
+  }, [loadBookings, navigate]);
 
   return (
     <DashboardLayout>
@@ -41,6 +67,12 @@ export default function MyBookingsPage() {
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-800 font-headline mb-2">My Bookings</h1>
           <p className="text-slate-500 font-medium">View all your upcoming and past service appointments.</p>
         </div>
+
+        {location.state?.requestSent && (
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-800" role="status">
+            Appointment request sent to Dr. {location.state.providerName}. You can pay after the doctor approves it.
+          </div>
+        )}
 
         {loading ? (
           <div className="flex justify-center py-20">
@@ -102,7 +134,15 @@ export default function MyBookingsPage() {
                      )}
                     <div>
                       <p className="font-bold text-slate-800 text-sm truncate">{bk.provider?.name || (bk.status === 'PENDING' ? 'Awaiting caretaker' : 'PetConnect Partner')}</p>
-                      <p className="text-xs text-slate-500 capitalize">{bk.provider?.role || (bk.status === 'PENDING' ? 'Request sent' : 'Provider')}</p>
+                      <p className="text-xs text-slate-500">
+                        {bk.status === 'PENDING' && bk.providerRole === 'vet'
+                          ? 'Awaiting doctor approval'
+                          : bk.status === 'APPROVED'
+                            ? 'Doctor approved · payment required'
+                            : bk.status === 'REJECTED'
+                              ? 'Doctor declined this request'
+                          : bk.provider?.role || (bk.status === 'PENDING' ? 'Request sent' : 'Provider')}
+                      </p>
                     </div>
                   </div>
                   
@@ -119,6 +159,17 @@ export default function MyBookingsPage() {
                       {bk.status}
                     </span>
                   </div>
+                  {bk.status === 'APPROVED' && bk.providerRole === 'vet' && (
+                    <div className="col-span-12 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => payForBooking(bk)}
+                        className="px-5 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary-dim transition-all"
+                      >
+                        Pay and Confirm Appointment · ₹{bk.price}
+                      </button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

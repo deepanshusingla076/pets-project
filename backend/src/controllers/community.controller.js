@@ -56,7 +56,6 @@ export const getThreadDetails = async (req, res) => {
       
     if (!thread) return res.status(404).json({ message: 'Thread not found' });
     
-    // Increment views
     thread.viewCount += 1;
     await thread.save();
 

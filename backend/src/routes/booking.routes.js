@@ -1,6 +1,7 @@
 import express from "express";
 import {
   getMyBookings,
+  getUnavailableSlots,
   createBooking,
   updateBookingStatus,
   getBookingPetProfile,
@@ -11,6 +12,7 @@ import { authMiddleware } from "../middleware/auth.js";
 const router = express.Router();
 
 router.get("/", authMiddleware, getMyBookings);
+router.get("/availability", authMiddleware, getUnavailableSlots);
 router.get("/:id/pet-profile", authMiddleware, getBookingPetProfile);
 router.post("/", authMiddleware, createBooking);
 router.put("/:id/accept", authMiddleware, acceptBooking);

@@ -19,8 +19,10 @@ const formatSize = (bytes) =>
 
 const statusBadge = (status) => ({
   PENDING: 'bg-amber-100 text-amber-700',
+  APPROVED: 'bg-blue-100 text-blue-700',
   CONFIRMED: 'bg-green-100 text-green-700',
   CANCELLED: 'bg-red-100 text-red-700',
+  REJECTED: 'bg-red-100 text-red-700',
   COMPLETED: 'bg-primary-container/40 text-primary',
 }[status] || 'bg-slate-100 text-slate-600');
 
@@ -227,14 +229,14 @@ export default function VetPetDetailModal({ appointment, onClose, onStatusChange
             <div className="flex gap-3 p-6 border-t border-slate-100 shrink-0 bg-slate-50/50">
               <button
                 type="button"
-                onClick={() => onStatusChange(booking._id, 'CONFIRMED')}
+                onClick={() => onStatusChange(booking._id, 'APPROVED')}
                 className="flex-1 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary-dim transition-all shadow-md shadow-primary/20"
               >
-                Accept Booking
+                Approve Request
               </button>
               <button
                 type="button"
-                onClick={() => onStatusChange(booking._id, 'CANCELLED')}
+                onClick={() => onStatusChange(booking._id, 'REJECTED')}
                 className="flex-1 py-3 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm hover:bg-red-50 hover:text-error transition-all"
               >
                 Decline

@@ -71,7 +71,6 @@ export default function SettingsPage() {
         updates.services = caretakerServices;
       }
       const updated = await updateMe(updates);
-      // Update localStorage
       const stored = JSON.parse(localStorage.getItem("petconnect_user") || "{}");
       const merged = { ...stored, ...updated };
       localStorage.setItem("petconnect_user", JSON.stringify(merged));

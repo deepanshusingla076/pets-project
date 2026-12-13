@@ -26,6 +26,9 @@ export default function PaymentPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const bookingData = location.state?.bookingData;
+  const isVetBooking =
+    bookingData?.providerRole === 'vet' ||
+    Boolean(bookingData?.providerId && !bookingData?.isOpenRequest);
 
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [cardNum, setCardNum] = useState('');
@@ -40,18 +43,16 @@ export default function PaymentPage() {
   const [cardFlipped, setCardFlipped] = useState(false);
 
   useEffect(() => {
-    if (!bookingData) {
+    if (!bookingData || (isVetBooking && !bookingData.existingBookingId)) {
       navigate('/book');
     }
-  }, [bookingData, navigate]);
+  }, [bookingData, isVetBooking, navigate]);
 
-  // Format card number with spaces
   const formatCardNum = (val) => {
     const digits = val.replace(/\D/g, '').slice(0, 16);
     return digits.replace(/(.{4})/g, '$1 ').trim();
   };
 
-  // Format expiry
   const formatExpiry = (val) => {
     const digits = val.replace(/\D/g, '').slice(0, 4);
     if (digits.length >= 2) return digits.slice(0, 2) + '/' + digits.slice(2);
@@ -63,7 +64,10 @@ export default function PaymentPage() {
 
   const handlePay = async () => {
     setError('');
-    // Basic validation
+    if (isVetBooking && !bookingData.existingBookingId) {
+      return setError('Your doctor must approve the appointment before payment.');
+    }
+
     if (paymentMethod === 'card') {
       if (cardNum.replace(/\s/g, '').length < 16) return setError('Enter a valid 16-digit card number.');
       if (!cardName.trim()) return setError('Enter cardholder name.');
@@ -79,10 +83,8 @@ export default function PaymentPage() {
       await new Promise(resolve => setTimeout(resolve, 1500));
       
       if (bookingData.existingBookingId) {
-        // Update the existing pending booking
         await updateBookingStatus(bookingData.existingBookingId, 'CONFIRMED');
       } else {
-        // Create the actual new booking
         const payload = {
           petId: bookingData.petId,
           serviceName: bookingData.serviceName,
@@ -118,7 +120,9 @@ export default function PaymentPage() {
             </div>
             <h1 className="text-4xl font-extrabold text-slate-800 font-headline mb-2">Payment Successful!</h1>
             <p className="text-slate-500 text-lg mb-2">
-              {bookingData?.isOpenRequest
+              {bookingData?.existingBookingId
+                ? `Your appointment with Dr. ${bookingData.providerName} is confirmed.`
+                : bookingData?.isOpenRequest
                 ? 'Your request was sent! A caretaker will review and accept it soon.'
                 : 'Your booking is confirmed.'}
             </p>
