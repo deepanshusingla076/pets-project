@@ -32,7 +32,7 @@ export default function Sidebar() {
         ]
     ),
     { name: "Community", path: "/community", icon: "groups" },
-    { name: "Emergency", path: "/emergency", icon: "emergency" },
+    ...(user?.role === "vet" ? [] : [{ name: "Emergency", path: "/emergency", icon: "emergency" }]),
     { name: "Settings", path: "/settings", icon: "settings" },
   ];
 
