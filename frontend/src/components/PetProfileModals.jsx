@@ -1,4 +1,45 @@
-export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
+import { useEffect, useRef, useState } from "react";
+
+export function AddPetModal({ pet, setPet, selectedPhotoFile, setSelectedPhotoFile, loading, onSubmit, onClose }) {
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [photoError, setPhotoError] = useState("");
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!selectedPhotoFile) {
+      setPreviewUrl("");
+      return;
+    }
+    const objectUrl = URL.createObjectURL(selectedPhotoFile);
+    setPreviewUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [selectedPhotoFile]);
+
+  const handleFileChange = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const ext = file.name.split(".").pop()?.toLowerCase();
+    const isJpegMime = !file.type || ["image/jpeg", "image/jpg", "image/pjpeg"].includes(file.type.toLowerCase());
+    const isJpegExt = ext === "jpg" || ext === "jpeg";
+
+    if (!isJpegMime || !isJpegExt) {
+      setPhotoError("Please select a JPG or JPEG image (.jpg or .jpeg).");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    setPhotoError("");
+    setSelectedPhotoFile?.(file);
+  };
+
+  const handleClearFile = () => {
+    setSelectedPhotoFile?.(null);
+    setPhotoError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const activePreview = previewUrl || pet.imageUrl?.trim() || "";
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white rounded-[2rem] p-5 sm:p-8 w-full max-w-lg shadow-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
@@ -53,8 +94,67 @@ export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
               <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="e.g. Grain-free, Raw diet" value={pet.dietaryPreferences} onChange={(event) => setPet({ ...pet, dietaryPreferences: event.target.value })} />
             </div>
             <div className="sm:col-span-2">
-              <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Photo URL (optional)</label>
-              <input className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" placeholder="https://..." value={pet.imageUrl || ""} onChange={(event) => setPet({ ...pet, imageUrl: event.target.value })} />
+              <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Pet Photo (JPG / JPEG from device)</label>
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <input
+                    ref={fileInputRef}
+                    id="add-pet-photo-file"
+                    type="file"
+                    accept=".jpg,.jpeg,image/jpeg"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                  <label
+                    htmlFor="add-pet-photo-file"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[13px] font-bold text-slate-700 hover:border-primary/40 hover:text-primary cursor-pointer transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">upload</span>
+                    {selectedPhotoFile ? "Change Image" : "Choose JPG / JPEG"}
+                  </label>
+                  {selectedPhotoFile && (
+                    <div className="flex items-center gap-2 text-[12px] text-slate-600 min-w-0">
+                      <span className="truncate max-w-[180px] font-medium">{selectedPhotoFile.name}</span>
+                      <button
+                        type="button"
+                        onClick={handleClearFile}
+                        className="text-error font-bold hover:underline shrink-0"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {photoError && (
+                  <p className="text-[12px] font-semibold text-error">{photoError}</p>
+                )}
+
+                {activePreview && (
+                  <div className="w-28 h-28 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+                    <img
+                      src={activePreview}
+                      alt="Selected pet preview"
+                      className="w-full h-full object-cover"
+                      onError={(event) => { event.currentTarget.style.display = "none"; }}
+                      onLoad={(event) => { event.currentTarget.style.display = "block"; }}
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Or Photo URL (optional)</label>
+                  <input
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20"
+                    placeholder="https://..."
+                    value={pet.imageUrl || ""}
+                    onChange={(event) => {
+                      if (selectedPhotoFile) handleClearFile();
+                      setPet({ ...pet, imageUrl: event.target.value });
+                    }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
           <button type="submit" disabled={loading} className="w-full py-4 bg-primary text-white rounded-xl font-bold text-[15px] hover:bg-primary-dim transition-all shadow-md hover:shadow-lg disabled:opacity-50">

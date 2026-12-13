@@ -234,6 +234,15 @@ export const addPet = async (petData) => {
   return response.data;
 };
 
+export const uploadPetPhoto = async (file) => {
+  const formData = new FormData();
+  formData.append('photo', file);
+  const response = await api.post('/pets/upload-photo', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
+};
+
 export const getPetById = async (id) => {
   const response = await api.get(`/pets/${id}`);
   return response.data;

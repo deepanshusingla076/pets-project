@@ -1,8 +1,17 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 import { createServer } from "http";
-import app from "./app.js";
-import { connectDB } from "./config/db.js";
-import { initSocket } from "./config/socket.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.resolve(__dirname, "..", ".env") });
+
+const [{ default: app }, { connectDB }, { initSocket }] = await Promise.all([
+  import("./app.js"),
+  import("./config/db.js"),
+  import("./config/socket.js"),
+]);
 
 const port = Number(process.env.PORT) || 5000;
 if (!process.env.JWT_SECRET) {

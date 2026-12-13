@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getMyPets, addPet, updatePet, deletePet } from '../lib/api';
+import { getMyPets, addPet, updatePet, deletePet, uploadPetPhoto } from '../lib/api';
 import DashboardLayout from '../components/DashboardLayout';
 import { AddPetModal, EditPetModal } from '../components/PetProfileModals';
 
@@ -28,6 +28,7 @@ export default function PetProfilePage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [addLoading, setAddLoading] = useState(false);
   const [newPet, setNewPet] = useState({ name: "", species: "Dog", breed: "", age: "", weight: "", height: "", dietaryPreferences: "", vaccinationStatus: "PENDING" });
+  const [selectedPhotoFile, setSelectedPhotoFile] = useState(null);
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editLoading, setEditLoading] = useState(false);
@@ -65,9 +66,14 @@ export default function PetProfilePage() {
 
     setAddLoading(true);
     try {
+      let resolvedImageUrl = newPet.imageUrl?.trim();
+      if (selectedPhotoFile) {
+        const uploaded = await uploadPetPhoto(selectedPhotoFile);
+        resolvedImageUrl = uploaded.imageUrl;
+      }
       const createdPet = await addPet({
         ...newPet,
-        imageUrl: newPet.imageUrl?.trim() || getSpeciesImage(newPet.species),
+        imageUrl: resolvedImageUrl || getSpeciesImage(newPet.species),
         age: Number(newPet.age) || 0,
         weight: newPet.weight ? Number(newPet.weight) : undefined,
         height: newPet.height ? Number(newPet.height) : undefined,
@@ -77,6 +83,7 @@ export default function PetProfilePage() {
       setActivePet(createdPet);
       setIsAddModalOpen(false);
       setNewPet({ name: "", species: "Dog", breed: "", age: "", weight: "", height: "", dietaryPreferences: "", vaccinationStatus: "PENDING" });
+      setSelectedPhotoFile(null);
     } catch (err) {
         const status = err?.response?.status;
         const message = err?.response?.data?.message || err?.message;
@@ -419,9 +426,11 @@ export default function PetProfilePage() {
         <AddPetModal
           pet={newPet}
           setPet={setNewPet}
+          selectedPhotoFile={selectedPhotoFile}
+          setSelectedPhotoFile={setSelectedPhotoFile}
           loading={addLoading}
           onSubmit={handleAddPetSubmit}
-          onClose={() => setIsAddModalOpen(false)}
+          onClose={() => { setIsAddModalOpen(false); setSelectedPhotoFile(null); }}
         />
       )}
       {isEditModalOpen && editPet && (

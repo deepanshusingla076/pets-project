@@ -131,3 +131,14 @@ export const deletePet = async (req, res) => {
     res.status(500).json({ message: "Server error deleting pet" });
   }
 };
+
+// @route   POST /api/pets/upload-photo
+// @desc    Upload a local JPG/JPEG photo for a pet
+export const uploadPetPhoto = (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: "No image file uploaded" });
+  }
+  res.status(201).json({
+    imageUrl: `/uploads/${req.file.filename}`,
+  });
+};
