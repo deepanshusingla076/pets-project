@@ -45,7 +45,7 @@ export function AddPetModal({ pet, setPet, loading, onSubmit, onClose }) {
             <div>
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Vaccination</label>
               <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={pet.vaccinationStatus} onChange={(event) => setPet({ ...pet, vaccinationStatus: event.target.value })}>
-                {["PENDING", "VACCINATED", "OVERDUE"].map((status) => <option key={status}>{status}</option>)}
+                {["PENDING", "VACCINATED"].map((status) => <option key={status}>{status}</option>)}
               </select>
             </div>
             <div className="sm:col-span-2">
@@ -107,7 +107,7 @@ export function EditPetModal({ pet, setPet, loading, onSubmit, onClose }) {
             <div>
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Vaccination</label>
               <select className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-[14px] font-medium outline-none focus:ring-2 focus:ring-primary/20" value={pet.vaccinationStatus || "PENDING"} onChange={(event) => setPet({ ...pet, vaccinationStatus: event.target.value })}>
-                {["PENDING", "VACCINATED", "OVERDUE"].map((status) => <option key={status}>{status}</option>)}
+                {["PENDING", "VACCINATED"].map((status) => <option key={status}>{status}</option>)}
               </select>
             </div>
             <div className="sm:col-span-2">
